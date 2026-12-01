@@ -14,6 +14,7 @@ export default async function Projects() {
     url: p.url,
     tags: p.tags,
     source: p.repo ? `${SOCIALS.github}/${p.repo}` : undefined,
+    openSource: p.openSource,
   }));
 
   return (

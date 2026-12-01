@@ -259,9 +259,13 @@ export type FeaturedProject = {
   // Name of the project's public GitHub repo, if it has one. The card links
   // to it.
   repo?: string;
+  // True for a project with nothing to deploy, such as a phone app: `url` is
+  // then its repo, and the card says "Open source" where others say "Live".
+  openSource?: boolean;
 };
 
-// The projects section: live, deployed projects only, in this order. The list
+// The projects section: live, deployed projects, plus open-source ones with
+// nothing to deploy (`openSource`), in this order. The list
 // is kept by hand on purpose. A repo's "Website" field on GitHub is no proof
 // that the site still works, so nothing is picked up from GitHub automatically:
 // check that a site loads before adding it here.
@@ -301,6 +305,14 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       'A hobby project: a 3D tower defense game for the browser and phones, built with Three.js. Password-protected while friends test it.',
     url: 'https://anime-td.vercel.app/',
     tags: ['Three.js', 'WebGL', 'Game', 'Hobby'],
+  },
+  {
+    name: 'WoW Forever for Galaxy Z Fold',
+    description:
+      'A hobby project: an Android app that plays World of Warcraft on a Galaxy Z Fold by touch, on the PC interface. An unofficial fork.',
+    url: 'https://github.com/Tarnn/wow-forever-android-fold',
+    tags: ['Android', 'Kotlin', 'Wine', 'Hobby'],
+    openSource: true,
   },
 ];
 

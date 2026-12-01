@@ -7,9 +7,10 @@ import { useTranslations } from 'next-intl';
 export type ProjectCard = {
   name: string;
   description: string;
-  url: string; // the live site
+  url: string; // the live site, or the repo of an open-source project
   tags: string[];
   source?: string; // the public repo, if there is one
+  openSource?: boolean; // nothing deployed: the badge says so instead of "Live"
 };
 
 export function ProjectsGrid({
@@ -39,14 +40,21 @@ export function ProjectsGrid({
           >
             <div className="flex items-center justify-between">
               <span className="bg-brand/10 text-brand grid size-10 place-items-center rounded-xl">
-                <Globe className="size-5" />
+                {p.openSource ? (
+                  <Github className="size-5" />
+                ) : (
+                  <Globe className="size-5" />
+                )}
               </span>
               <span className="bg-brand/10 text-brand inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold">
-                <span className="relative flex size-1.5">
-                  <span className="bg-brand absolute inline-flex size-full animate-ping rounded-full opacity-75" />
-                  <span className="bg-brand relative inline-flex size-1.5 rounded-full" />
-                </span>
-                {t('liveDemo')}
+                {/* The pulsing dot means a site that is up right now. */}
+                {!p.openSource && (
+                  <span className="relative flex size-1.5">
+                    <span className="bg-brand absolute inline-flex size-full animate-ping rounded-full opacity-75" />
+                    <span className="bg-brand relative inline-flex size-1.5 rounded-full" />
+                  </span>
+                )}
+                {p.openSource ? t('openSource') : t('liveDemo')}
               </span>
             </div>
 
