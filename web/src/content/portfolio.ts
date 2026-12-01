@@ -309,7 +309,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     name: 'WoW Forever for Galaxy Z Fold',
     description:
-      'A hobby project: an Android app that runs World of Warcraft on a Samsung Galaxy Z Fold, played by touch on the PC interface. A fork of an open-source launcher, not affiliated with Blizzard.',
+      'A hobby project: an Android app that plays World of Warcraft on a Galaxy Z Fold by touch, on the PC interface. An unofficial fork.',
     url: 'https://github.com/Tarnn/wow-forever-android-fold',
     tags: ['Android', 'Kotlin', 'Wine', 'Hobby'],
     openSource: true,
