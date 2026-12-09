@@ -2,7 +2,7 @@
 
 import { useActionState } from 'react';
 
-import { CheckCircle2, Loader2, Send } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Loader2, Send } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { Button } from '../ui/button';
@@ -20,8 +20,12 @@ export function ContactForm() {
 
   if (state.status === 'success') {
     return (
-      <div className="border-border bg-card flex flex-col items-center justify-center gap-3 rounded-2xl border p-10 text-center">
-        <CheckCircle2 className="size-10 text-green-500" />
+      <div
+        role="status"
+        aria-live="polite"
+        className="border-border bg-card flex flex-col items-center justify-center gap-3 rounded-2xl border p-10 text-center"
+      >
+        <CheckCircle2 className="size-10 text-green-500" aria-hidden="true" />
         <h3 className="text-lg font-semibold">{t('successTitle')}</h3>
         <p className="text-muted-foreground text-sm">{t('success')}</p>
       </div>
@@ -49,6 +53,8 @@ export function ContactForm() {
           <Input
             id="name"
             name="name"
+            autoComplete="name"
+            enterKeyHint="next"
             required
             placeholder={t('namePlaceholder')}
           />
@@ -59,6 +65,11 @@ export function ContactForm() {
             id="email"
             name="email"
             type="email"
+            autoComplete="email"
+            autoCorrect="off"
+            autoCapitalize="none"
+            spellCheck={false}
+            enterKeyHint="next"
             required
             placeholder={t('emailPlaceholder')}
           />
@@ -72,12 +83,20 @@ export function ContactForm() {
           name="message"
           required
           rows={5}
+          enterKeyHint="send"
           placeholder={t('messagePlaceholder')}
         />
       </div>
 
       {state.status === 'error' && state.message && (
-        <p className="text-destructive text-sm">{state.message}</p>
+        <p
+          role="alert"
+          aria-live="polite"
+          className="text-destructive flex items-center gap-2 text-sm"
+        >
+          <AlertCircle className="size-4 shrink-0" aria-hidden="true" />
+          <span>{state.message}</span>
+        </p>
       )}
 
       <Button
@@ -88,12 +107,12 @@ export function ContactForm() {
       >
         {pending ? (
           <>
-            <Loader2 className="size-4 animate-spin" />
+            <Loader2 className="size-4 animate-spin" aria-hidden="true" />
             {t('sending')}
           </>
         ) : (
           <>
-            <Send className="size-4" />
+            <Send className="size-4" aria-hidden="true" />
             {t('send')}
           </>
         )}

@@ -12,6 +12,7 @@ export default async function Projects() {
     name: p.name,
     description: p.description,
     url: p.url,
+    image: p.image,
     tags: p.tags,
     source: p.repo ? `${SOCIALS.github}/${p.repo}` : undefined,
     openSource: p.openSource,

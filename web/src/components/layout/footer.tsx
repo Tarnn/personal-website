@@ -31,24 +31,27 @@ export default function Footer() {
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div className="max-w-sm">
             <Wordmark tone="light" />
-            <p className="mt-4 text-sm/relaxed opacity-70">
+            <p className="mt-4 text-sm/relaxed opacity-75">
               {t('footer.tagline')}
             </p>
             <a
               href={`mailto:${PROFILE.email}`}
-              className="hover:text-brand mt-4 inline-block text-sm opacity-90 transition-colors"
+              className="hover:text-brand focus-visible:ring-ring mt-4 inline-block rounded-sm text-sm opacity-90 transition-colors outline-none focus-visible:ring-2"
             >
               {PROFILE.email}
             </a>
           </div>
 
           <div className="flex flex-col gap-6">
-            <nav className="flex flex-wrap gap-x-6 gap-y-2">
+            <nav
+              aria-label={t('footer.navLabel')}
+              className="flex flex-wrap gap-x-6 gap-y-2"
+            >
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.id}
                   href={link.href}
-                  className="hover:text-brand text-sm opacity-80 transition-colors"
+                  className="hover:text-brand focus-visible:ring-ring rounded-sm text-sm opacity-80 transition-colors outline-none focus-visible:ring-2"
                 >
                   {t(`nav.${link.id}`)}
                 </a>
@@ -62,16 +65,16 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="hover:border-brand hover:text-brand grid size-10 place-items-center rounded-full border border-white/15 transition-colors"
+                  className="hover:border-brand hover:text-brand focus-visible:ring-ring grid size-10 place-items-center rounded-full border border-white/15 transition-colors outline-none focus-visible:ring-2"
                 >
-                  <Icon className="size-[18px]" />
+                  <Icon className="size-[18px]" aria-hidden="true" />
                 </a>
               ))}
             </div>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs opacity-60 md:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs opacity-65 md:flex-row md:pe-16">
           <p>
             © {year} {PROFILE.name}. {t('footer.rights')}
           </p>

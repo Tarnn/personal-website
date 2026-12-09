@@ -11,19 +11,20 @@ import { useTranslations } from 'next-intl';
 import { TimeOfDaySwitch } from '../time-of-day-switch';
 import { Button } from '../ui/button';
 
+import usePrefersReducedMotion from '@/hooks/usePrefersReducedMotion';
 import { canRunMeadow, whenIdle } from '@/lib/gpu';
 
 const Meadow = dynamic(() => import('../meadow/meadow'), { ssr: false });
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-function useTypewriter(words: string[]) {
+function useTypewriter(words: string[], disabled: boolean) {
   const [index, setIndex] = useState(0);
   const [text, setText] = useState('');
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    if (!words.length) return;
+    if (disabled || !words.length) return;
     const current = words[index % words.length];
     let timeout: ReturnType<typeof setTimeout>;
 
@@ -45,8 +46,9 @@ function useTypewriter(words: string[]) {
       );
     }
     return () => clearTimeout(timeout);
-  }, [text, deleting, index, words]);
+  }, [text, deleting, index, words, disabled]);
 
+  if (disabled) return words[0] ?? '';
   return text;
 }
 
@@ -74,7 +76,8 @@ const chip =
 export default function Hero() {
   const t = useTranslations('hero');
   const roles = t.raw('roles') as string[];
-  const typed = useTypewriter(roles);
+  const reducedMotion = usePrefersReducedMotion();
+  const typed = useTypewriter(roles, reducedMotion);
   const surface = useRef<HTMLElement>(null);
   // three.js is fetched only after first paint, and only where it runs well;
   // everyone else keeps the poster still underneath.
@@ -129,18 +132,26 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.45 }}
-            className="text-foreground/85 mt-5 flex h-6 items-center font-mono text-xs tracking-[0.16em] uppercase sm:text-sm"
+            className="text-foreground/90 mt-5 flex h-6 items-center font-mono text-xs tracking-[0.16em] uppercase sm:text-sm"
           >
-            <span className="text-brand mr-2">◆</span>
-            <span>{typed}</span>
-            <span className="bg-brand ml-1 inline-block h-4 w-[2px] animate-pulse" />
+            <span aria-hidden="true" className="text-brand mr-2">
+              ◆
+            </span>
+            <span className="sr-only">{roles[0]}</span>
+            <span aria-hidden="true">{typed}</span>
+            {!reducedMotion && (
+              <span
+                aria-hidden="true"
+                className="bg-brand ml-1 inline-block h-4 w-[2px] animate-pulse"
+              />
+            )}
           </motion.p>
 
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.55, ease: EASE }}
-            className="text-foreground/80 mt-6 hidden max-w-xl text-base/relaxed text-pretty sm:block md:text-lg/relaxed"
+            className="text-foreground/90 mt-6 hidden max-w-xl text-base/relaxed text-pretty sm:block md:text-lg/relaxed"
           >
             {t('tagline')}
           </motion.p>

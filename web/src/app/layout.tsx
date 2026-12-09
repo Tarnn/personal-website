@@ -1,9 +1,9 @@
 import { Geist, Geist_Mono } from 'next/font/google';
 
 import { Analytics } from '@vercel/analytics/react';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
-import { getLocale } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 import './globals.css';
 import { JsonLd } from '@/components/json-ld';
@@ -39,6 +39,10 @@ const SITE_URL = 'https://www.tarnnn.com';
 const TITLE = 'Taranjit Kang | Senior Full Stack Software Developer';
 const DESCRIPTION =
   'Senior software engineer at Adobe working in Java, Spring Boot, React and the cloud. Previously at Handshake, Intuit, RBC, NCR and Rogers.';
+
+export const viewport: Viewport = {
+  colorScheme: 'light dark',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -96,7 +100,10 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const locale = await getLocale();
+  const [locale, tNav] = await Promise.all([
+    getLocale(),
+    getTranslations('nav'),
+  ]);
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -124,10 +131,18 @@ export default async function RootLayout({
         <NextIntlClientProvider>
           <MotionProvider>
             <NavigationProvider>
+              <a
+                href="#main-content"
+                className="bg-brand text-brand-foreground focus-visible:ring-ring sr-only fixed top-3 left-4 z-[80] rounded-full px-4 py-2 text-sm font-medium shadow-lg outline-none focus:not-sr-only focus-visible:ring-2"
+              >
+                {tNav('skipToContent')}
+              </a>
               <SmoothScroll />
               <ScrollProgress />
               <Navbar />
-              <main>{children}</main>
+              <main id="main-content" tabIndex={-1} className="outline-none">
+                {children}
+              </main>
               <Footer />
               <ScrollToTop />
             </NavigationProvider>

@@ -8,7 +8,11 @@
     "testimonials": "प्रशंसापत्र",
     "contact": "संपर्क",
     "openMenu": "मेनू खोलें",
-    "closeMenu": "मेनू बंद करें"
+    "closeMenu": "मेनू बंद करें",
+    "skipToContent": "मुख्य सामग्री पर जाएँ",
+    "primaryLabel": "मुख्य",
+    "mobileLabel": "मोबाइल",
+    "backToTop": "ऊपर जाएँ"
   },
   "hero": {
     "greeting": "नमस्ते, मैं हूँ",
@@ -25,6 +29,7 @@
     "scroll": "अन्वेषण के लिए स्क्रॉल करें",
     "tod": {
       "label": "दिन का समय",
+      "cycle": "दिन का समय बदलें",
       "morning": "सुबह",
       "golden": "सुनहरा",
       "night": "रात"
@@ -62,6 +67,7 @@
     "title": "मैंने कहाँ <em>काम</em> किया है",
     "subtitle": "सबसे हाल का सबसे पहले। किसी कंपनी को चुनें और देखें कि मैंने वहाँ क्या किया।",
     "present": "वर्तमान",
+    "companiesLabel": "कार्य इतिहास",
     "items": {
       "adobe": "मैं Catalog Engineering टीम में सीनियर बैकएंड इंजीनियर हूँ। हम Adobe के Unified Platform पर वो सर्विसेज़ बनाते हैं जिनसे बिज़नेस टीमें कॉमर्स प्रोडक्ट्स लॉन्च और मैनेज करती हैं। रोज़ का काम ज़्यादातर Java, Spring Boot और AWS है, थोड़ा Ruby और React/Next.js भी, और निगरानी के लिए Splunk, New Relic, Grafana और Kibana।",
       "handshake": "मैंने कंज़्यूमर फ़ीचर्स शिप किए जिन्हें हमने LaunchDarkly फ़्लैग्स के पीछे A/B टेस्ट किया। इन फ़ीचर्स से $20M से ज़्यादा का वार्षिक आवर्ती राजस्व आया, जो कंपनी के ARR का लगभग 10% था। स्टैक था Ruby on Rails, React और TypeScript, पेमेंट्स के लिए Stripe और डेटा के लिए Google Cloud और BigQuery।",
@@ -163,7 +169,8 @@
   "footer": {
     "tagline": "फुल स्टैक इंजीनियर। भरोसेमंद सॉफ़्टवेयर और ऊँची घास का शौकीन।",
     "rights": "सर्वाधिकार सुरक्षित।",
-    "builtWith": "Next.js, Tailwind और Three.js के साथ निर्मित"
+    "builtWith": "Next.js, Tailwind और Three.js के साथ निर्मित",
+    "navLabel": "फ़ुटर"
   },
   "language": {
     "label": "भाषा"

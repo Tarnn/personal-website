@@ -12,6 +12,8 @@
    ------------------------------------------------------------------------- */
 :root,
 [data-tod='morning'] {
+  color-scheme: light;
+  accent-color: var(--brand);
   --base-dark: hsl(0, 0%, 0%);
   --footer-background: hsl(212, 38%, 9%);
 
@@ -52,6 +54,7 @@
 }
 
 [data-tod='golden'] {
+  color-scheme: dark;
   --base-dark: hsl(0, 0%, 100%);
   --footer-background: hsl(340, 26%, 4.5%);
 
@@ -92,6 +95,7 @@
 }
 
 [data-tod='night'] {
+  color-scheme: dark;
   --base-dark: hsl(0, 0%, 100%);
   --footer-background: hsl(226, 52%, 3.5%);
 
@@ -469,22 +473,67 @@ html.page-transition:after {
     mask-position: center;
   }
 
-  /* Soft wash behind the hero copy so it stays legible over any sky. */
+  /* Soft directional wash behind the hero copy so headline and bio lines stay
+     effortlessly legible over the sunlit grass slope while leaving the tree
+     and right-hand meadow untouched. */
   .hero-scrim {
-    background: radial-gradient(
-      ellipse 62% 52% at 24% 40%,
-      color-mix(in srgb, var(--background) 52%, transparent) 0%,
-      transparent 72%
-    );
+    background:
+      linear-gradient(
+        104deg,
+        color-mix(in oklab, var(--background) 74%, transparent) 0%,
+        color-mix(in oklab, var(--background) 48%, transparent) 38%,
+        transparent 68%
+      ),
+      radial-gradient(
+        ellipse 62% 58% at 24% 44%,
+        color-mix(in oklab, var(--background) 44%, transparent) 0%,
+        transparent 74%
+      );
+  }
+  [data-tod='golden'] .hero-scrim {
+    background:
+      linear-gradient(
+        104deg,
+        color-mix(in oklab, var(--background) 80%, transparent) 0%,
+        color-mix(in oklab, var(--background) 54%, transparent) 40%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 64% 60% at 24% 46%,
+        color-mix(in oklab, var(--background) 52%, transparent) 0%,
+        transparent 76%
+      );
   }
   @media (max-width: 767px) {
-    .hero-scrim {
+    .hero-scrim,
+    [data-tod='golden'] .hero-scrim {
       background: radial-gradient(
-        ellipse 110% 48% at 50% 36%,
-        color-mix(in srgb, var(--background) 50%, transparent) 0%,
-        transparent 75%
+        ellipse 115% 52% at 50% 36%,
+        color-mix(in oklab, var(--background) 58%, transparent) 0%,
+        transparent 78%
       );
     }
+  }
+
+  /* Pure-CSS infinite marquee tracks: pause smoothly on hover or focus. */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 1rem;
+    will-change: transform;
+    animation: marquee-left var(--marquee-duration, 38s) linear infinite;
+  }
+  .marquee-track-reverse {
+    animation-name: marquee-right;
+  }
+  .marquee-group:hover .marquee-track,
+  .marquee-group:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Progressive enhancement for native CSS scrollspy with JS fallback. */
+  .nav-scrollspy {
+    scroll-target-group: auto;
   }
 
   /* Film grain — a whisper of texture over everything. */
@@ -508,6 +557,37 @@ html.page-transition:after {
   .font-display em {
     font-style: italic;
     letter-spacing: -0.01em;
+  }
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+::selection {
+  background: color-mix(in oklab, var(--brand) 28%, transparent);
+  color: var(--foreground);
+}
+
+@media (forced-colors: active) {
+  [role='tab'][aria-selected='true'],
+  nav a[aria-current='location'] {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
   }
 }
 
