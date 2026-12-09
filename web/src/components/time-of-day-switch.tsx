@@ -98,3 +98,41 @@ export function TimeOfDaySwitch({ className }: { className?: string }) {
     </div>
   );
 }
+
+/** Compact circular time-of-day cycler for the navbar. */
+export function TimeOfDayButton({ className }: { className?: string }) {
+  const t = useTranslations('hero.tod');
+  const tod = useTimeOfDay();
+  const btnRef = useRef<HTMLButtonElement>(null);
+
+  const current: TimeOfDay = tod ?? 'morning';
+  const next =
+    TIMES_OF_DAY[(TIMES_OF_DAY.indexOf(current) + 1) % TIMES_OF_DAY.length];
+  const Icon = ICONS[current];
+
+  const cycle = () => {
+    const rect = btnRef.current?.getBoundingClientRect();
+    setTimeOfDay(next, {
+      origin: rect
+        ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+        : undefined,
+    });
+  };
+
+  return (
+    <button
+      ref={btnRef}
+      type="button"
+      data-theme-toggle
+      onClick={cycle}
+      aria-label={`${t('cycle')}: ${t(current)}`}
+      title={`${t('label')}: ${t(current)}`}
+      className={cn(
+        'hover:border-brand/50 hover:text-brand border-foreground/15 text-foreground/70 focus-visible:ring-ring flex size-10 items-center justify-center rounded-full border transition-colors outline-none focus-visible:ring-2',
+        className,
+      )}
+    >
+      <Icon className="size-[18px]" aria-hidden="true" />
+    </button>
+  );
+}

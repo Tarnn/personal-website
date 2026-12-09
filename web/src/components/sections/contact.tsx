@@ -78,10 +78,10 @@ export default function Contact() {
                     href={href}
                     target={href.startsWith('mailto') ? undefined : '_blank'}
                     rel="noopener noreferrer"
-                    className="group border-border bg-background/50 hover:border-brand/50 flex items-center gap-4 rounded-2xl border p-4 backdrop-blur-sm transition-colors"
+                    className="group border-border bg-background/50 hover:border-brand/50 focus-visible:ring-ring flex items-center gap-4 rounded-2xl border p-4 backdrop-blur-sm transition-colors outline-none focus-visible:ring-2"
                   >
                     <span className="bg-brand/10 text-brand grid size-10 shrink-0 place-items-center rounded-lg">
-                      <Icon className="size-5" />
+                      <Icon className="size-5" aria-hidden="true" />
                     </span>
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="text-sm font-medium">{label}</span>
@@ -89,7 +89,10 @@ export default function Contact() {
                         {value}
                       </span>
                     </span>
-                    <ArrowUpRight className="text-muted-foreground group-hover:text-brand size-4 transition-colors" />
+                    <ArrowUpRight
+                      className="text-muted-foreground group-hover:text-brand size-4 transition-colors"
+                      aria-hidden="true"
+                    />
                   </a>
                 ))}
               </div>

@@ -66,7 +66,8 @@ export type Experience = {
   current?: boolean;
   logo: string;
   invertLogoOnDark?: boolean; // dark marks that need inverting in dark mode
-  image?: string; // optional project screenshot; falls back to a branded card
+  image?: string; // optional product screenshot; framed on an editorial stage
+  artwork?: string; // bespoke editorial artwork for roles without public screenshots
   highlight: string; // short metric / signature achievement
   stack: string[]; // key technologies (tech badges)
   accent: string; // brand color hint
@@ -84,6 +85,7 @@ export const EXPERIENCE: Experience[] = [
     location: 'San Jose, US',
     current: true,
     logo: '/logos/adobe.svg',
+    artwork: '/experience/adobe.webp',
     highlight: 'Adobe Unified Platform · Catalog Engineering',
     stack: [
       'Java 21',
@@ -106,6 +108,7 @@ export const EXPERIENCE: Experience[] = [
     end: '2025',
     location: 'San Francisco, US',
     logo: '/logos/handshake.svg',
+    artwork: '/experience/handshake.webp',
     highlight: '$20M ARR features · ~10% of company revenue',
     stack: [
       'Ruby on Rails',
@@ -255,6 +258,7 @@ export type FeaturedProject = {
   name: string;
   description: string;
   url: string;
+  image: string;
   tags: string[];
   // Name of the project's public GitHub repo, if it has one. The card links
   // to it.
@@ -275,6 +279,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     description:
       'A small California app studio working on Baybee Studio, Lullow and Pyaar.',
     url: 'https://www.nexusdevstudio.biz/',
+    image: '/projects/nexus-development.webp',
     tags: ['Studio', 'AI', 'iOS', 'Android'],
   },
   {
@@ -282,6 +287,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     description:
       'A real-time kanban board for watching and steering AI agent workflows.',
     url: 'https://agent-trello.vercel.app/',
+    image: '/projects/agent-orchestration.webp',
     tags: ['React', 'Tailwind', 'Vite'],
   },
   {
@@ -289,6 +295,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     description:
       'A calendar of upcoming crypto token launches, updated from live exchange listings, with a 3D timeline in WebGL.',
     url: 'https://tge-calendar.vercel.app/',
+    image: '/projects/tge-calendar.webp',
     tags: ['React', 'TypeScript', 'Three.js'],
     repo: 'tge-calendar',
   },
@@ -297,6 +304,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     description:
       'A site for a luxury chauffeur and limo service, with a fleet showcase and online booking.',
     url: 'https://www.presidentialchauffeurs.com/',
+    image: '/projects/presidential-chauffeurs.webp',
     tags: ['Web', 'Booking', 'Brand'],
   },
   {
@@ -304,6 +312,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     description:
       'A hobby project: a 3D tower defense game for the browser and phones, built with Three.js. Password-protected while friends test it.',
     url: 'https://anime-td.vercel.app/',
+    image: '/projects/anime-td.webp',
     tags: ['Three.js', 'WebGL', 'Game', 'Hobby'],
   },
   {
@@ -311,6 +320,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     description:
       'A hobby project: an Android app that plays World of Warcraft on a Galaxy Z Fold by touch, on the PC interface. An unofficial fork.',
     url: 'https://github.com/Tarnn/wow-forever-android-fold',
+    image: '/projects/wow-fold.webp',
     tags: ['Android', 'Kotlin', 'Wine', 'Hobby'],
     openSource: true,
   },
@@ -332,6 +342,7 @@ export type StudioApp = {
   icon: string;
   image: string;
   url: string;
+  stage: 'beta' | 'building';
 };
 
 export const STUDIO_APPS: StudioApp[] = [
@@ -341,6 +352,7 @@ export const STUDIO_APPS: StudioApp[] = [
     icon: '/nexus/baybee-icon.webp',
     image: '/nexus/baybee.webp',
     url: 'https://www.nexusdevstudio.biz/#baybee',
+    stage: 'beta',
   },
   {
     id: 'lullow',
@@ -348,6 +360,7 @@ export const STUDIO_APPS: StudioApp[] = [
     icon: '/nexus/lullow-icon.webp',
     image: '/nexus/lullow.webp',
     url: 'https://www.nexusdevstudio.biz/#lullow',
+    stage: 'beta',
   },
   {
     id: 'pyaar',
@@ -355,6 +368,7 @@ export const STUDIO_APPS: StudioApp[] = [
     icon: '/nexus/pyaar-icon.svg',
     image: '/nexus/pyaar.webp',
     url: 'https://www.nexusdevstudio.biz/#pyaar',
+    stage: 'building',
   },
 ];
 

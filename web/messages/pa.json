@@ -8,7 +8,11 @@
     "testimonials": "ਪ੍ਰਸ਼ੰਸਾ-ਪੱਤਰ",
     "contact": "ਸੰਪਰਕ",
     "openMenu": "ਮੀਨੂ ਖੋਲ੍ਹੋ",
-    "closeMenu": "ਮੀਨੂ ਬੰਦ ਕਰੋ"
+    "closeMenu": "ਮੀਨੂ ਬੰਦ ਕਰੋ",
+    "skipToContent": "ਮੁੱਖ ਸਮੱਗਰੀ 'ਤੇ ਜਾਓ",
+    "primaryLabel": "ਮੁੱਖ",
+    "mobileLabel": "ਮੋਬਾਈਲ",
+    "backToTop": "ਉੱਪਰ ਜਾਓ"
   },
   "hero": {
     "greeting": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਮੈਂ ਹਾਂ",
@@ -25,6 +29,7 @@
     "scroll": "ਖੋਜਣ ਲਈ ਸਕ੍ਰੋਲ ਕਰੋ",
     "tod": {
       "label": "ਦਿਨ ਦਾ ਸਮਾਂ",
+      "cycle": "ਦਿਨ ਦਾ ਸਮਾਂ ਬਦਲੋ",
       "morning": "ਸਵੇਰ",
       "golden": "ਸੁਨਹਿਰੀ",
       "night": "ਰਾਤ"
@@ -62,6 +67,7 @@
     "title": "ਮੈਂ ਕਿੱਥੇ <em>ਕੰਮ</em> ਕੀਤਾ ਹੈ",
     "subtitle": "ਸਭ ਤੋਂ ਨਵਾਂ ਪਹਿਲਾਂ। ਕੋਈ ਕੰਪਨੀ ਚੁਣੋ ਅਤੇ ਵੇਖੋ ਕਿ ਮੈਂ ਉੱਥੇ ਕੀ ਕੀਤਾ।",
     "present": "ਮੌਜੂਦਾ",
+    "companiesLabel": "ਕੰਮ ਦਾ ਇਤਿਹਾਸ",
     "items": {
       "adobe": "ਮੈਂ Catalog Engineering ਟੀਮ ਵਿੱਚ ਸੀਨੀਅਰ ਬੈਕਐਂਡ ਇੰਜੀਨੀਅਰ ਹਾਂ। ਅਸੀਂ Adobe ਦੇ Unified Platform 'ਤੇ ਉਹ ਸਰਵਿਸਾਂ ਬਣਾਉਂਦੇ ਹਾਂ ਜਿਨ੍ਹਾਂ ਨਾਲ ਬਿਜ਼ਨਸ ਟੀਮਾਂ ਕਾਮਰਸ ਪ੍ਰੋਡਕਟ ਲਾਂਚ ਅਤੇ ਮੈਨੇਜ ਕਰਦੀਆਂ ਹਨ। ਰੋਜ਼ ਦਾ ਕੰਮ ਜ਼ਿਆਦਾਤਰ Java, Spring Boot ਅਤੇ AWS ਹੈ, ਥੋੜ੍ਹਾ Ruby ਅਤੇ React/Next.js ਵੀ, ਅਤੇ ਨਿਗਰਾਨੀ ਲਈ Splunk, New Relic, Grafana ਅਤੇ Kibana।",
       "handshake": "ਮੈਂ ਕੰਜ਼ਿਊਮਰ ਫੀਚਰ ਸ਼ਿਪ ਕੀਤੇ ਜਿਨ੍ਹਾਂ ਨੂੰ ਅਸੀਂ LaunchDarkly ਫਲੈਗਾਂ ਪਿੱਛੇ A/B ਟੈਸਟ ਕੀਤਾ। ਇਨ੍ਹਾਂ ਫੀਚਰਾਂ ਤੋਂ $20M ਤੋਂ ਵੱਧ ਸਾਲਾਨਾ ਆਵਰਤੀ ਆਮਦਨ ਆਈ, ਜੋ ਕੰਪਨੀ ਦੇ ARR ਦਾ ਲਗਭਗ 10% ਸੀ। ਸਟੈਕ ਸੀ Ruby on Rails, React ਅਤੇ TypeScript, ਭੁਗਤਾਨਾਂ ਲਈ Stripe ਅਤੇ ਡੇਟਾ ਲਈ Google Cloud ਅਤੇ BigQuery।",
@@ -163,7 +169,8 @@
   "footer": {
     "tagline": "ਫੁੱਲ ਸਟੈਕ ਇੰਜੀਨੀਅਰ। ਭਰੋਸੇਯੋਗ ਸਾਫਟਵੇਅਰ ਅਤੇ ਉੱਚੇ ਘਾਹ ਦਾ ਸ਼ੌਕੀਨ।",
     "rights": "ਸਾਰੇ ਹੱਕ ਰਾਖਵੇਂ ਹਨ।",
-    "builtWith": "Next.js, Tailwind ਅਤੇ Three.js ਨਾਲ ਬਣਾਇਆ"
+    "builtWith": "Next.js, Tailwind ਅਤੇ Three.js ਨਾਲ ਬਣਾਇਆ",
+    "navLabel": "ਫੁੱਟਰ"
   },
   "language": {
     "label": "ਭਾਸ਼ਾ"

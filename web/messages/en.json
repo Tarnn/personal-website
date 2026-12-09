@@ -8,7 +8,11 @@
     "testimonials": "Testimonials",
     "contact": "Contact",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "skipToContent": "Skip to main content",
+    "primaryLabel": "Primary",
+    "mobileLabel": "Mobile",
+    "backToTop": "Back to top"
   },
   "hero": {
     "greeting": "Hi, I'm",
@@ -25,6 +29,7 @@
     "scroll": "Scroll to explore",
     "tod": {
       "label": "Time of day",
+      "cycle": "Switch time of day",
       "morning": "Morning",
       "golden": "Golden",
       "night": "Night"
@@ -62,6 +67,7 @@
     "title": "Where I've <em>worked</em>",
     "subtitle": "Most recent first. Pick a company to see what I did there.",
     "present": "Present",
+    "companiesLabel": "Work history",
     "items": {
       "adobe": "I'm a senior backend engineer on the Catalog Engineering team. We build the services on Adobe's Unified Platform that business teams use to launch and manage commerce products. Day to day that's mostly Java, Spring Boot and AWS, with some Ruby and React/Next.js, plus Splunk, New Relic, Grafana and Kibana for keeping an eye on things.",
       "handshake": "I shipped consumer features that we A/B tested behind LaunchDarkly flags. Together they brought in over $20M in annual recurring revenue, roughly 10% of the company's ARR. The stack was Ruby on Rails, React and TypeScript, with Stripe for payments and Google Cloud and BigQuery for the data.",
@@ -163,7 +169,8 @@
   "footer": {
     "tagline": "Full stack engineer. Fond of reliable software and tall grass.",
     "rights": "All rights reserved.",
-    "builtWith": "Built with Next.js, Tailwind & Three.js"
+    "builtWith": "Built with Next.js, Tailwind & Three.js",
+    "navLabel": "Footer"
   },
   "language": {
     "label": "Language"

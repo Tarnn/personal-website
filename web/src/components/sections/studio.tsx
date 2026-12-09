@@ -36,10 +36,18 @@ function AppCard({ app, index }: { app: StudioApp; index: number }) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
 
-        <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-black/35 px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] text-white/90 uppercase ring-1 ring-white/15 backdrop-blur-md">
+        <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] text-white/95 uppercase ring-1 ring-white/15 backdrop-blur-md">
           <span className="relative flex size-1.5">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-amber-300 opacity-70" />
-            <span className="relative inline-flex size-1.5 rounded-full bg-amber-300" />
+            {app.stage === 'beta' && (
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+            )}
+            <span
+              className={
+                app.stage === 'beta'
+                  ? 'relative inline-flex size-1.5 rounded-full bg-emerald-400'
+                  : 'relative inline-flex size-1.5 rounded-full bg-amber-300'
+              }
+            />
           </span>
           {t(`apps.${app.id}.status`)}
         </span>
@@ -78,9 +86,12 @@ function AppCard({ app, index }: { app: StudioApp; index: number }) {
             </li>
           ))}
         </ul>
-        <div className="border-border text-muted-foreground mt-auto flex items-center justify-between gap-3 border-t pt-4 font-mono text-[10.5px] tracking-[0.14em] uppercase">
+        <div className="border-border text-muted-foreground mt-auto flex min-h-12 items-center justify-between gap-3 border-t pt-4 font-mono text-[10.5px] leading-snug tracking-[0.14em] uppercase">
           <span>{t(`apps.${app.id}.platforms`)}</span>
-          <ArrowUpRight className="group-hover:text-brand size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <ArrowUpRight
+            className="group-hover:text-brand size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          />
         </div>
       </div>
 

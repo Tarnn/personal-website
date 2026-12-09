@@ -8,7 +8,11 @@
     "testimonials": "Témoignages",
     "contact": "Contact",
     "openMenu": "Ouvrir le menu",
-    "closeMenu": "Fermer le menu"
+    "closeMenu": "Fermer le menu",
+    "skipToContent": "Aller au contenu principal",
+    "primaryLabel": "Principale",
+    "mobileLabel": "Mobile",
+    "backToTop": "Haut de page"
   },
   "hero": {
     "greeting": "Bonjour, je suis",
@@ -25,6 +29,7 @@
     "scroll": "Faites défiler pour explorer",
     "tod": {
       "label": "Moment de la journée",
+      "cycle": "Changer le moment de la journée",
       "morning": "Matin",
       "golden": "Doré",
       "night": "Nuit"
@@ -62,6 +67,7 @@
     "title": "Où j'ai <em>travaillé</em>",
     "subtitle": "Du plus récent au plus ancien. Choisissez une entreprise pour voir ce que j'y ai fait.",
     "present": "Présent",
+    "companiesLabel": "Parcours professionnel",
     "items": {
       "adobe": "Je suis ingénieur backend senior dans l'équipe Catalog Engineering. On construit les services de l'Unified Platform d'Adobe que les équipes métier utilisent pour lancer et gérer des produits commerciaux. Au quotidien, c'est surtout Java, Spring Boot et AWS, avec un peu de Ruby et de React/Next.js, et Splunk, New Relic, Grafana et Kibana pour garder un œil sur tout ça.",
       "handshake": "J'ai livré des fonctionnalités grand public testées en A/B derrière des flags LaunchDarkly. Ensemble, elles ont généré plus de 20 M$ de revenus récurrents annuels, environ 10 % de l'ARR de l'entreprise. La stack : Ruby on Rails, React et TypeScript, avec Stripe pour les paiements et Google Cloud et BigQuery pour les données.",
@@ -163,7 +169,8 @@
   "footer": {
     "tagline": "Ingénieur full stack. Amateur de logiciels fiables et d'herbes hautes.",
     "rights": "Tous droits réservés.",
-    "builtWith": "Réalisé avec Next.js, Tailwind et Three.js"
+    "builtWith": "Réalisé avec Next.js, Tailwind et Three.js",
+    "navLabel": "Pied de page"
   },
   "language": {
     "label": "Langue"
