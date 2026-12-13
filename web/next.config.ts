@@ -18,6 +18,22 @@ const SECURITY_HEADERS = [
   { key: 'X-Robots-Tag', value: 'noai, noimageai' },
 ];
 
+const IMMUTABLE_CACHE_HEADERS = [
+  { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+];
+
+const STATIC_MEDIA_DIRS = [
+  'meadow',
+  'portrait',
+  'projects',
+  'experience',
+  'nexus',
+  'logos',
+  'skills',
+  'avatars',
+  'favicon',
+] as const;
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Metadata here is static, so always put it in <head> instead of streaming
@@ -26,15 +42,17 @@ const nextConfig: NextConfig = {
   // share card.
   htmlLimitedBots: /.*/,
   images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'hobby-tkang.s3.us-east-2.amazonaws.com',
-      },
-    ],
+    formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 31536000,
   },
   async headers() {
-    return [{ source: '/:path*', headers: SECURITY_HEADERS }];
+    return [
+      { source: '/:path*', headers: SECURITY_HEADERS },
+      ...STATIC_MEDIA_DIRS.map((dir) => ({
+        source: `/${dir}/:path*`,
+        headers: IMMUTABLE_CACHE_HEADERS,
+      })),
+    ];
   },
 };
 

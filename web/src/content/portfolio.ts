@@ -1,7 +1,6 @@
 // Central content/data layer. Translatable copy lives in /messages/*.json;
-// this file holds assets, links, and structured data keyed by stable ids.
-
-export const S3 = 'https://hobby-tkang.s3.us-east-2.amazonaws.com';
+// this file holds local static assets, links, and structured data keyed by
+// stable ids. All assets are vendored locally in /public (zero S3 requests).
 
 export const PROFILE = {
   name: 'Taranjit Kang',
@@ -31,28 +30,27 @@ export const SOCIALS = {
 
 export type Skill = { name: string; logo: string };
 
-// 19 technologies (logos hosted on S3). `logoDark` is used in dark mode where
-// a separate light variant exists.
+// 19 technologies (all vendored & optimized local SVGs under /public/skills).
 export const SKILLS: Skill[] = [
-  { name: 'Java', logo: `${S3}/Java.svg` },
-  { name: 'JavaScript', logo: `${S3}/Javascript.svg` },
-  { name: 'TypeScript', logo: `${S3}/Typescript.svg` },
-  { name: 'Python', logo: `${S3}/Python.svg` },
-  { name: 'Spring Boot', logo: `${S3}/springboot.svg` },
-  { name: 'React', logo: `${S3}/React.svg` },
-  { name: 'Angular', logo: `${S3}/Angular.svg` },
-  { name: 'Redux', logo: `${S3}/Redux.svg` },
-  { name: 'AWS', logo: `${S3}/AWS.svg` },
-  { name: 'Jenkins', logo: `${S3}/Jenkins.svg` },
-  { name: 'Docker', logo: `${S3}/Docker.svg` },
-  { name: 'Kubernetes', logo: `${S3}/Kubernetes.svg` },
-  { name: 'Vagrant', logo: `${S3}/Vagrant.svg` },
-  { name: 'GraphQL', logo: `${S3}/GraphQL.svg` },
-  { name: 'Splunk', logo: `${S3}/Splunk.svg` },
-  { name: 'Slack', logo: `${S3}/Slack.svg` },
-  { name: 'Jira', logo: `${S3}/Jira.svg` },
-  { name: 'GitHub', logo: `${S3}/Github.svg` },
-  { name: 'WordPress', logo: `${S3}/Wordpress.svg` },
+  { name: 'Java', logo: '/skills/java.svg' },
+  { name: 'JavaScript', logo: '/skills/javascript.svg' },
+  { name: 'TypeScript', logo: '/skills/typescript.svg' },
+  { name: 'Python', logo: '/skills/python.svg' },
+  { name: 'Spring Boot', logo: '/skills/spring-boot.svg' },
+  { name: 'React', logo: '/skills/react.svg' },
+  { name: 'Angular', logo: '/skills/angular.svg' },
+  { name: 'Redux', logo: '/skills/redux.svg' },
+  { name: 'AWS', logo: '/skills/aws.svg' },
+  { name: 'Jenkins', logo: '/skills/jenkins.svg' },
+  { name: 'Docker', logo: '/skills/docker.svg' },
+  { name: 'Kubernetes', logo: '/skills/kubernetes.svg' },
+  { name: 'Vagrant', logo: '/skills/vagrant.svg' },
+  { name: 'GraphQL', logo: '/skills/graphql.svg' },
+  { name: 'Splunk', logo: '/skills/splunk.svg' },
+  { name: 'Slack', logo: '/skills/slack.svg' },
+  { name: 'Jira', logo: '/skills/jira.svg' },
+  { name: 'GitHub', logo: '/skills/github.svg' },
+  { name: 'WordPress', logo: '/skills/wordpress.svg' },
 ];
 
 export type Experience = {
@@ -65,6 +63,7 @@ export type Experience = {
   location: string;
   current?: boolean;
   logo: string;
+  badgeLogo?: string; // optional standalone mark for small 20px pills
   invertLogoOnDark?: boolean; // dark marks that need inverting in dark mode
   image?: string; // optional product screenshot; framed on an editorial stage
   artwork?: string; // bespoke editorial artwork for roles without public screenshots
@@ -85,6 +84,7 @@ export const EXPERIENCE: Experience[] = [
     location: 'San Jose, US',
     current: true,
     logo: '/logos/adobe.svg',
+    badgeLogo: '/logos/adobe-mark.svg',
     artwork: '/experience/adobe.webp',
     highlight: 'Adobe Unified Platform · Catalog Engineering',
     stack: [
@@ -129,8 +129,8 @@ export const EXPERIENCE: Experience[] = [
     start: '2021',
     end: '2024',
     location: 'Toronto, CA',
-    logo: `${S3}/intuit.svg`,
-    image: `${S3}/Turbotax_homepage.png`,
+    logo: '/logos/intuit.svg',
+    image: '/experience/intuit.webp',
     highlight: 'TurboTax homepage · millions of users',
     stack: [
       'Java',
@@ -151,8 +151,8 @@ export const EXPERIENCE: Experience[] = [
     start: '2020',
     end: '2021',
     location: 'Toronto, CA',
-    logo: `${S3}/rbc.svg`,
-    image: `${S3}/RBC_Mobile_home.png`,
+    logo: '/logos/rbc.svg',
+    image: '/experience/rbc.webp',
     highlight: 'RBC Mobile · contract, then full time',
     stack: ['Java', 'Spring Boot', 'Angular', 'Docker', 'Jenkins', 'PCF'],
     accent: '#0051A5',
@@ -165,8 +165,8 @@ export const EXPERIENCE: Experience[] = [
     start: '2019',
     end: '2020',
     location: 'Waterloo, CA',
-    logo: `${S3}/ncr.svg`,
-    image: `${S3}/tellerApp.jpg`,
+    logo: '/logos/ncr.svg',
+    image: '/experience/ncr.webp',
     highlight: 'Bank teller platform · global POS API',
     stack: [
       'Java',
@@ -186,8 +186,8 @@ export const EXPERIENCE: Experience[] = [
     start: '2018',
     end: '2019',
     location: 'Mississauga, CA',
-    logo: `${S3}/rogers-u.svg`,
-    image: `${S3}/Rogers_TSC_home.png`,
+    logo: '/logos/rogers.svg',
+    image: '/experience/rogers.webp',
     highlight: 'The Shopping Channel e-commerce',
     stack: ['TypeScript', 'Angular', 'C#', 'Elasticsearch', 'Python'],
     accent: '#C8102E',
@@ -206,7 +206,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     name: 'Naga Satyaveni Kommireddy',
     occupation: 'Lead Software Developer',
-    avatar: `${S3}/naga.jpeg`,
+    avatar: '/avatars/naga.webp',
     linkedin:
       'https://www.linkedin.com/in/naga-satyaveni-kommireddy-777040134/',
     quote:
@@ -215,7 +215,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     name: 'Atilla Soylu',
     occupation: 'DevOps / Platform Integration Support Manager',
-    avatar: `${S3}/atila.jpeg`,
+    avatar: '/avatars/atila.webp',
     linkedin: 'https://www.linkedin.com/in/atillasoylu/',
     quote:
       'Taranjit has a great ability to observe and apply his knowledge to the challenges he faces. He has excelled in a very short time period to grasp great knowledge in development and technologies that are in the market.',
@@ -223,7 +223,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     name: 'Issa Ennab',
     occupation: 'Team Lead, Senior Java Developer',
-    avatar: `${S3}/issab.jpeg`,
+    avatar: '/avatars/issab.webp',
     linkedin: 'https://www.linkedin.com/in/issa-ennab-671882a9/',
     quote:
       'I worked with TJ at Express Scripts and he was a team lead and an expert in front-end technologies. TJ is eager to accomplish big and small tasks, always endeavours for excellence, and does whatever it takes to get the job done. His ability to work with different teams and projects, and provide great communication, is outstanding.',
@@ -231,7 +231,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     name: 'Florin Neagu',
     occupation: 'Independent Senior Software Consultant',
-    avatar: `${S3}/florin.jpeg`,
+    avatar: '/avatars/florin.webp',
     linkedin: 'https://www.linkedin.com/in/florinneagu/',
     quote:
       'It has been a pleasure working with Taranjit (or TJ, as everybody calls him). A complete developer, with a wide variety of skills and experience in both front end and back end, very reliable and focused on quality. An excellent communicator and a fun teammate. I strongly recommend him as a very valuable member of any software development team.',
@@ -239,7 +239,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     name: 'Hasan Mirza',
     occupation: 'Senior Software Engineer',
-    avatar: `${S3}/hasan.jpeg`,
+    avatar: '/avatars/hasan.webp',
     linkedin: 'https://www.linkedin.com/in/mirzhasan/',
     quote:
       'It has been a delight to work with TJ. He is a versatile developer with extensive skills and experience. TJ is dependable, committed to quality, and an excellent communicator. He is also a great team player, making him a strong candidate for any software development team. I wholeheartedly recommend him.',
@@ -247,7 +247,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     name: 'Birinder Jagdev',
     occupation: 'Software Developer',
-    avatar: `${S3}/birinder.jpeg`,
+    avatar: '/avatars/birinder.webp',
     linkedin: 'https://www.linkedin.com/in/birinder-jagdev-ab98077b/',
     quote:
       'I worked with TJ at NCR where he served as a team lead and demonstrated expertise in YAML + SpEL, Java, Spring Boot, Cucumber, Docker, Kubernetes, Vagrant, Jenkins, Bitbucket, GitLab, and Microsoft Teams. TJ is eager to tackle both big and small tasks, always striving for excellence. His ability to collaborate across teams and projects, coupled with exceptional communication skills, is truly outstanding.',
@@ -327,8 +327,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
 ];
 
 // Nexus Development LLC — Tarn's independent app studio. App copy lives in
-// messages/*.json under `studio.apps.<id>`; artwork is mirrored from the
-// studio site into /public/nexus.
+// messages/*.json under `studio.apps.<id>`; bespoke SVG app icons and studio
+// photos live in /public/nexus.
 export const STUDIO = {
   name: 'Nexus Development',
   legalName: 'Nexus Development LLC',
@@ -349,7 +349,7 @@ export const STUDIO_APPS: StudioApp[] = [
   {
     id: 'baybee',
     name: 'Baybee Studio',
-    icon: '/nexus/baybee-icon.webp',
+    icon: '/nexus/baybee-icon.svg',
     image: '/nexus/baybee.webp',
     url: 'https://www.nexusdevstudio.biz/#baybee',
     stage: 'beta',
@@ -357,7 +357,7 @@ export const STUDIO_APPS: StudioApp[] = [
   {
     id: 'lullow',
     name: 'Lullow',
-    icon: '/nexus/lullow-icon.webp',
+    icon: '/nexus/lullow-icon.svg',
     image: '/nexus/lullow.webp',
     url: 'https://www.nexusdevstudio.biz/#lullow',
     stage: 'beta',

@@ -60,7 +60,9 @@
   "skills": {
     "eyebrow": "Toolbox",
     "title": "The tools I <em>reach</em> for",
-    "subtitle": "Ten years of shipping across the stack, from backend services to the UI and the cloud underneath. These are the ones I use most."
+    "subtitle": "Ten years of shipping across the stack, from backend services to the UI and the cloud underneath. These are the ones I use most.",
+    "pause": "Pause scrolling",
+    "play": "Resume scrolling"
   },
   "experience": {
     "eyebrow": "Experience",
@@ -89,7 +91,9 @@
         "value": "Fintech",
         "label": "is where I've spent most of my career: mobile banking at RBC (contract, then full time), teller software at NCR, and TurboTax and QuickBooks at Intuit"
       }
-    ]
+    ],
+    "viewScreenshot": "Expand screenshot",
+    "closeLightbox": "Close preview"
   },
   "studio": {
     "eyebrow": "The studio",
@@ -145,7 +149,8 @@
   "testimonials": {
     "eyebrow": "Kind words",
     "title": "What teammates <em>say</em>",
-    "subtitle": "A few notes from people I've worked with over the years."
+    "subtitle": "A few notes from people I've worked with over the years.",
+    "linkedinLabel": "{name} on LinkedIn"
   },
   "contact": {
     "eyebrow": "Say hi",
@@ -163,13 +168,24 @@
       "send": "Send message",
       "sending": "Sending…",
       "successTitle": "Message sent!",
-      "success": "Thanks for reaching out. I'll get back to you soon."
-    }
+      "success": "Thanks for reaching out. I'll get back to you soon.",
+      "sendAnother": "Send another message",
+      "errors": {
+        "required": "Please fill in all fields.",
+        "invalidEmail": "Please enter a valid email address.",
+        "tooLong": "Your message is too long. Please shorten it and try again.",
+        "rateLimited": "Too many messages sent recently. Please wait a few minutes and try again.",
+        "unconfigured": "Email is not configured yet. Please reach me directly by email.",
+        "failed": "Something went wrong sending your message. Please try again."
+      }
+    },
+    "copyEmail": "Copy email",
+    "emailCopied": "Email copied"
   },
   "footer": {
     "tagline": "Full stack engineer. Fond of reliable software and tall grass.",
     "rights": "All rights reserved.",
-    "builtWith": "Built with Next.js, Tailwind & Three.js",
+    "builtWith": "Built with Next.js, Tailwind & WebGL2",
     "navLabel": "Footer"
   },
   "language": {

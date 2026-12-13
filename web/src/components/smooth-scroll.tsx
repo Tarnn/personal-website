@@ -2,45 +2,187 @@
 
 import { useEffect } from 'react';
 
-import Lenis from 'lenis';
+import type Lenis from 'lenis';
+
+let activeLenis: Lenis | null = null;
+let rafId = 0;
+let paused = false;
+
+export function pauseSmoothScroll(): void {
+  paused = true;
+  if (rafId) {
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
+  activeLenis?.stop();
+}
+
+export function resumeSmoothScroll(): void {
+  paused = false;
+  if (activeLenis?.isStopped) {
+    activeLenis.start();
+    activeLenis.resize();
+  }
+}
 
 export function SmoothScroll() {
   useEffect(() => {
-    // Respect reduced-motion: fall back to native scrolling.
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let destroyed = false;
+    let loading = false;
 
-    const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
+    const fine = window.matchMedia('(pointer: fine)');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    let raf = 0;
-    const loop = (time: number) => {
-      lenis.raf(time);
-      raf = requestAnimationFrame(loop);
+    const tick = (time: number) => {
+      rafId = 0;
+      if (!activeLenis || activeLenis.isStopped || paused) return;
+      activeLenis.raf(time);
+      if (activeLenis.isScrolling === 'smooth') {
+        rafId = requestAnimationFrame(tick);
+      }
     };
-    raf = requestAnimationFrame(loop);
 
-    // Smoothly handle in-page anchor links, offset for the fixed navbar.
+    const wake = () => {
+      if (!activeLenis || activeLenis.isStopped || paused || rafId !== 0) {
+        return;
+      }
+      // Reset Lenis's internal timestamp before waking from idle so deltaTime
+      // on the first frame is 0ms instead of jumping over the idle duration.
+      activeLenis.time = 0;
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const teardownLenis = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      if (activeLenis) {
+        activeLenis.destroy();
+        activeLenis = null;
+      }
+    };
+
+    const bootLenis = async () => {
+      if (
+        destroyed ||
+        loading ||
+        activeLenis ||
+        reduced.matches ||
+        !fine.matches
+      ) {
+        return;
+      }
+      loading = true;
+      try {
+        const { default: LenisCtor } = await import('lenis');
+        if (destroyed || reduced.matches || !fine.matches) return;
+        const instance = new LenisCtor({
+          duration: 1.1,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+        });
+        activeLenis = instance;
+        instance.on('virtual-scroll', wake);
+        if (paused) {
+          instance.stop();
+        }
+      } finally {
+        loading = false;
+      }
+    };
+
+    const armWheel = () => {
+      if (fine.matches && !reduced.matches && !activeLenis) {
+        window.addEventListener('wheel', bootLenis, {
+          once: true,
+          passive: true,
+        });
+      }
+    };
+
+    const onPreferenceChange = () => {
+      if (reduced.matches || !fine.matches) {
+        window.removeEventListener('wheel', bootLenis);
+        teardownLenis();
+      } else {
+        armWheel();
+      }
+    };
+
+    armWheel();
+    reduced.addEventListener('change', onPreferenceChange);
+    fine.addEventListener('change', onPreferenceChange);
+
+    // Handle in-page #hash and /#hash links cleanly across /, direct /<locale>,
+    // and 404 routes while never hijacking the #main-content skip-link.
     const onClick = (e: MouseEvent) => {
-      const target = (e.target as HTMLElement)?.closest(
-        'a[href^="#"]',
-      ) as HTMLAnchorElement | null;
+      if (
+        e.defaultPrevented ||
+        e.button !== 0 ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.shiftKey ||
+        e.altKey
+      ) {
+        return;
+      }
+      const link = (e.target as Element | null)?.closest<HTMLAnchorElement>(
+        'a[href^="#"], a[href^="/#"]',
+      );
+      if (!link) return;
+
+      const rawHref = link.getAttribute('href');
+      if (!rawHref) return;
+      const hash = rawHref.startsWith('/#') ? rawHref.slice(1) : rawHref;
+      if (!hash || hash === '#') return;
+
+      const id = hash.slice(1);
+      const target = document.getElementById(id);
+
+      // Skip-link: never preventDefault; ensure focus lands on <main>.
+      if (id === 'main-content') {
+        target?.focus({ preventScroll: false });
+        return;
+      }
+
+      // Target absent (e.g., on 404 /nonexistent): let browser navigate to /#hash.
       if (!target) return;
-      const id = target.getAttribute('href');
-      if (!id || id === '#') return;
-      const el = document.querySelector(id);
-      if (!el) return;
+
+      if (activeLenis && !activeLenis.isStopped) {
+        e.preventDefault();
+        if (id === 'top') {
+          activeLenis.scrollTo(0);
+        } else {
+          const smt = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+          activeLenis.scrollTo(target, { offset: smt > 0 ? 0 : -90 });
+        }
+        wake();
+        window.history.replaceState(null, '', hash);
+        return;
+      }
+
+      // Before Lenis boots (or on touch/reduced-motion): scroll smoothly to
+      // the target and update the hash without reloading or dropping query params.
       e.preventDefault();
-      lenis.scrollTo(el as HTMLElement, { offset: -90 });
+      const behavior: ScrollBehavior = reduced.matches ? 'auto' : 'smooth';
+      if (id === 'top') {
+        window.scrollTo({ top: 0, behavior });
+      } else {
+        target.scrollIntoView({ behavior });
+      }
+      window.history.replaceState(null, '', hash);
     };
+
     document.addEventListener('click', onClick);
 
     return () => {
-      cancelAnimationFrame(raf);
+      destroyed = true;
+      window.removeEventListener('wheel', bootLenis);
+      reduced.removeEventListener('change', onPreferenceChange);
+      fine.removeEventListener('change', onPreferenceChange);
       document.removeEventListener('click', onClick);
-      lenis.destroy();
+      teardownLenis();
     };
   }, []);
 

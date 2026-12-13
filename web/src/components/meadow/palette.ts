@@ -1,8 +1,6 @@
-import * as THREE from 'three';
-
 import type { TimeOfDay } from '@/lib/time-of-day';
 
-type Vec3 = [number, number, number];
+type Tuple3 = [number, number, number];
 
 export type ScenePalette = {
   // Sky
@@ -16,9 +14,9 @@ export type ScenePalette = {
   cloudAmount: number;
   stars: number;
   /** Direction to the sun / moon (desktop framing, tree on the right). */
-  sunDir: Vec3;
+  sunDir: Tuple3;
   /** Portrait framing: keeps the disc clear of the centered copy. */
-  sunDirMobile: Vec3;
+  sunDirMobile: Tuple3;
   // Atmosphere
   fog: string;
   fogNear: number;
@@ -40,6 +38,8 @@ export type ScenePalette = {
   flowerLight: number;
   fireflies: number;
   firefly: string;
+  pollen: number;
+  pollenColor: string;
 };
 
 export const PALETTES: Record<TimeOfDay, ScenePalette> = {
@@ -72,6 +72,8 @@ export const PALETTES: Record<TimeOfDay, ScenePalette> = {
     flowerLight: 1,
     fireflies: 0,
     firefly: '#e9ff8a',
+    pollen: 0.42,
+    pollenColor: '#fff8dc',
   },
   golden: {
     zenith: '#5f3558',
@@ -102,6 +104,8 @@ export const PALETTES: Record<TimeOfDay, ScenePalette> = {
     flowerLight: 0.92,
     fireflies: 0.35,
     firefly: '#ffd98a',
+    pollen: 0.2,
+    pollenColor: '#ffe0a6',
   },
   night: {
     zenith: '#0a1430',
@@ -132,14 +136,12 @@ export const PALETTES: Record<TimeOfDay, ScenePalette> = {
     flowerLight: 0.3,
     fireflies: 1,
     firefly: '#d8ff74',
+    pollen: 0,
+    pollenColor: '#d8ff74',
   },
 };
 
-// ---------------------------------------------------------------------------
-// Shared uniforms: every meadow material spreads these same { value } objects,
-// so lerping them once per frame recolors the whole scene.
-
-const COLOR_KEYS = [
+export const COLOR_KEYS = [
   'zenith',
   'horizon',
   'glow',
@@ -156,9 +158,10 @@ const COLOR_KEYS = [
   'treeLight',
   'trunk',
   'firefly',
+  'pollenColor',
 ] as const;
 
-const NUMBER_KEYS = [
+export const NUMBER_KEYS = [
   'sunSize',
   'glowStrength',
   'cloudAmount',
@@ -169,86 +172,174 @@ const NUMBER_KEYS = [
   'wind',
   'flowerLight',
   'fireflies',
+  'pollen',
 ] as const;
 
-type ColorKey = (typeof COLOR_KEYS)[number];
-type NumberKey = (typeof NUMBER_KEYS)[number];
+export type ColorKey = (typeof COLOR_KEYS)[number];
+export type NumberKey = (typeof NUMBER_KEYS)[number];
 
-const uniformName = (key: string) => `u${key[0].toUpperCase()}${key.slice(1)}`;
+export const COLOR_INDEX = Object.fromEntries(
+  COLOR_KEYS.map((k, i) => [k, i]),
+) as Record<ColorKey, number>;
+
+export const NUMBER_INDEX = Object.fromEntries(
+  NUMBER_KEYS.map((k, i) => [k, i]),
+) as Record<NumberKey, number>;
 
 export const TRAIL_SIZE = 12;
 
-export function createSharedUniforms() {
-  const u: Record<string, THREE.IUniform> = {
-    uTime: { value: 0 },
-    uClock: { value: 0 },
-    uSunDir: { value: new THREE.Vector3(0.3, 0.3, -1).normalize() },
-    uHill: { value: new THREE.Vector2(9, -26) },
-    uTrail: {
-      value: Array.from({ length: TRAIL_SIZE }, () => new THREE.Vector4()),
-    },
-    uPixelRatio: { value: 1 },
-  };
-  COLOR_KEYS.forEach((k) => (u[uniformName(k)] = { value: new THREE.Color() }));
-  NUMBER_KEYS.forEach((k) => (u[uniformName(k)] = { value: 0 }));
-  return u;
+function srgbToLinear(c: number): number {
+  return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
 }
 
-export type SharedUniforms = ReturnType<typeof createSharedUniforms>;
+/** Parse a `#rrggbb` hex string into linear RGB `[r, g, b]` matching Three.js. */
+export function hexToLinearRgb(hex: string): Tuple3 {
+  const n = parseInt(hex.slice(1), 16);
+  const r = ((n >> 16) & 255) / 255;
+  const g = ((n >> 8) & 255) / 255;
+  const b = (n & 255) / 255;
+  return [srgbToLinear(r), srgbToLinear(g), srgbToLinear(b)];
+}
+
+export type UniformState = {
+  time: number;
+  clock: number;
+  pixelRatio: number;
+  trailActiveCount: number;
+  hill: Float32Array;
+  sunDir: Float32Array;
+  trail: Float32Array;
+  colors: Float32Array;
+  numbers: Float32Array;
+  settled: boolean;
+  targetKey: string;
+};
+
+export function createUniformState(): UniformState {
+  const sunDir = new Float32Array([0.3, 0.3, -1]);
+  const invLen = 1 / Math.hypot(sunDir[0], sunDir[1], sunDir[2]);
+  sunDir[0] *= invLen;
+  sunDir[1] *= invLen;
+  sunDir[2] *= invLen;
+
+  return {
+    time: 0,
+    clock: 0,
+    pixelRatio: 1,
+    trailActiveCount: 0,
+    hill: new Float32Array([9, -26]),
+    sunDir,
+    trail: new Float32Array(TRAIL_SIZE * 4),
+    colors: new Float32Array(COLOR_KEYS.length * 3),
+    numbers: new Float32Array(NUMBER_KEYS.length),
+    settled: false,
+    targetKey: '',
+  };
+}
 
 type ResolvedPalette = {
-  colors: Record<ColorKey, THREE.Color>;
-  numbers: Record<NumberKey, number>;
-  sunDir: THREE.Vector3;
+  colors: Float32Array;
+  numbers: Float32Array;
+  sunDir: Float32Array;
 };
 
 const resolved = new Map<string, ResolvedPalette>();
 
 function resolve(tod: TimeOfDay, mobile: boolean): ResolvedPalette {
-  const key = `${tod}:${mobile}`;
+  const key = `${tod}:${mobile ? 1 : 0}`;
   const hit = resolved.get(key);
   if (hit) return hit;
+
   const p = PALETTES[tod];
-  const colors = {} as Record<ColorKey, THREE.Color>;
-  COLOR_KEYS.forEach((k) => (colors[k] = new THREE.Color(p[k])));
-  const numbers = {} as Record<NumberKey, number>;
-  NUMBER_KEYS.forEach((k) => (numbers[k] = p[k]));
-  const sunDir = new THREE.Vector3(
-    ...(mobile ? p.sunDirMobile : p.sunDir),
-  ).normalize();
+  const colors = new Float32Array(COLOR_KEYS.length * 3);
+  for (let i = 0; i < COLOR_KEYS.length; i++) {
+    const [r, g, b] = hexToLinearRgb(p[COLOR_KEYS[i]]);
+    colors[i * 3] = r;
+    colors[i * 3 + 1] = g;
+    colors[i * 3 + 2] = b;
+  }
+
+  const numbers = new Float32Array(NUMBER_KEYS.length);
+  for (let i = 0; i < NUMBER_KEYS.length; i++) {
+    numbers[i] = p[NUMBER_KEYS[i]];
+  }
+
+  const [sx, sy, sz] = mobile ? p.sunDirMobile : p.sunDir;
+  const inv = 1 / Math.hypot(sx, sy, sz);
+  const sunDir = new Float32Array([sx * inv, sy * inv, sz * inv]);
+
   const value = { colors, numbers, sunDir };
   resolved.set(key, value);
   return value;
 }
 
 /**
- * Eases the shared uniforms toward a palette. `k` is the lerp factor for this
- * frame (1 = snap). Returns true once everything has effectively converged.
+ * Eases shared palette buffers toward `(tod, mobile)`. Zero allocations and
+ * O(1) early exit once settled for the active target.
  */
 export function stepPalette(
-  u: SharedUniforms,
+  u: UniformState,
   tod: TimeOfDay,
   mobile: boolean,
   k: number,
-) {
+): boolean {
+  const key = `${tod}:${mobile ? 1 : 0}`;
+  if (u.settled && u.targetKey === key) return true;
+
   const target = resolve(tod, mobile);
+  u.targetKey = key;
+
+  if (k >= 1) {
+    u.colors.set(target.colors);
+    u.numbers.set(target.numbers);
+    u.sunDir.set(target.sunDir);
+    u.settled = true;
+    return true;
+  }
+
   let settled = true;
-  COLOR_KEYS.forEach((key) => {
-    const c = u[uniformName(key)].value as THREE.Color;
-    const t = target.colors[key];
-    c.lerp(t, k);
-    if (Math.abs(c.r - t.r) + Math.abs(c.g - t.g) + Math.abs(c.b - t.b) > 0.002)
+  const c = u.colors;
+  const tc = target.colors;
+  for (let i = 0; i < c.length; i += 3) {
+    c[i] += (tc[i] - c[i]) * k;
+    c[i + 1] += (tc[i + 1] - c[i + 1]) * k;
+    c[i + 2] += (tc[i + 2] - c[i + 2]) * k;
+    if (
+      Math.abs(c[i] - tc[i]) +
+        Math.abs(c[i + 1] - tc[i + 1]) +
+        Math.abs(c[i + 2] - tc[i + 2]) >
+      0.002
+    ) {
       settled = false;
-  });
-  NUMBER_KEYS.forEach((key) => {
-    const uni = u[uniformName(key)];
-    const t = target.numbers[key];
-    uni.value += (t - uni.value) * k;
-    if (Math.abs(uni.value - t) > 0.002 * Math.max(1, Math.abs(t)))
+    }
+  }
+
+  const n = u.numbers;
+  const tn = target.numbers;
+  for (let i = 0; i < n.length; i++) {
+    n[i] += (tn[i] - n[i]) * k;
+    if (Math.abs(n[i] - tn[i]) > 0.002 * Math.max(1, Math.abs(tn[i]))) {
       settled = false;
-  });
-  const dir = u.uSunDir.value as THREE.Vector3;
-  dir.lerp(target.sunDir, k).normalize();
-  if (dir.distanceTo(target.sunDir) > 0.002) settled = false;
+    }
+  }
+
+  const d = u.sunDir;
+  const td = target.sunDir;
+  d[0] += (td[0] - d[0]) * k;
+  d[1] += (td[1] - d[1]) * k;
+  d[2] += (td[2] - d[2]) * k;
+  const inv = 1 / Math.hypot(d[0], d[1], d[2]);
+  d[0] *= inv;
+  d[1] *= inv;
+  d[2] *= inv;
+  const dist = Math.hypot(d[0] - td[0], d[1] - td[1], d[2] - td[2]);
+  if (dist > 0.002) settled = false;
+
+  if (settled) {
+    c.set(tc);
+    n.set(tn);
+    d.set(td);
+  }
+  u.settled = settled;
   return settled;
 }
