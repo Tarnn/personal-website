@@ -1,10 +1,7 @@
-'use client';
-
-import Image from 'next/image';
-
 import { ArrowUpRight, Github } from 'lucide-react';
-import { motion } from 'motion/react';
-import { useTranslations } from 'next-intl';
+
+import { Reveal } from '../reveal';
+import { ServerImage } from '../server-image';
 
 export type ProjectCard = {
   name: string;
@@ -16,17 +13,22 @@ export type ProjectCard = {
   openSource?: boolean; // nothing deployed: the badge says so instead of "Live"
 };
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+export type ProjectsGridLabels = {
+  openSource: string;
+  liveDemo: string;
+  viewRepo: string;
+  viewAll: string;
+};
 
 export function ProjectsGrid({
   projects,
   profileUrl,
+  labels,
 }: {
   projects: ProjectCard[];
   profileUrl: string;
+  labels: ProjectsGridLabels;
 }) {
-  const t = useTranslations('projects');
-
   return (
     <>
       {/* Three to a row on desktop, two on tablets. A flex row rather than a
@@ -35,35 +37,33 @@ export function ProjectsGrid({
         {/* The project name is the card's link and covers the whole card; the
             link to the source sits above it. */}
         {projects.map((p, i) => (
-          <motion.article
+          <Reveal
             key={p.name}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease: EASE }}
-            className="group border-border bg-card/75 hover:border-brand/45 relative flex w-full flex-col overflow-hidden rounded-[1.5rem] border shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md md:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
+            as="article"
+            delay={i % 3}
+            className="editorial-card card-lift group border-border bg-card hover-brand-border elev-sm relative flex w-full flex-col overflow-hidden rounded-3xl border md:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
           >
             {/* Editorial cover artwork */}
             <div className="bg-muted relative aspect-[16/10] w-full overflow-hidden">
-              <Image
+              <ServerImage
                 src={p.image}
                 alt=""
                 fill
                 sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-black/15" />
+              <div className="grad-scrim-b absolute inset-0" />
 
-              <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] text-white/95 uppercase ring-1 ring-white/15 backdrop-blur-md">
+              <span className="badge-dark absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] uppercase">
                 {p.openSource ? (
                   <Github className="size-3" aria-hidden="true" />
                 ) : (
-                  <span className="relative flex size-1.5">
+                  <span className="relative flex size-1.5" aria-hidden="true">
                     <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                     <span className="relative inline-flex size-1.5 rounded-full bg-emerald-400" />
                   </span>
                 )}
-                {p.openSource ? t('openSource') : t('liveDemo')}
+                {p.openSource ? labels.openSource : labels.liveDemo}
               </span>
             </div>
 
@@ -74,7 +74,7 @@ export function ProjectsGrid({
                   href={p.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="focus-visible:after:ring-ring outline-none after:absolute after:inset-0 after:rounded-[1.5rem] focus-visible:after:ring-2"
+                  className="stretched-link outline-none"
                 >
                   {p.name}
                 </a>
@@ -98,9 +98,9 @@ export function ProjectsGrid({
                       href={p.source}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${p.name}: ${t('viewRepo')}`}
-                      title={t('viewRepo')}
-                      className="text-muted-foreground hover:bg-brand/10 hover:text-brand focus-visible:ring-ring relative z-10 -my-1 grid size-8 place-items-center rounded-full transition-colors outline-none focus-visible:ring-2"
+                      aria-label={`${p.name}: ${labels.viewRepo}`}
+                      title={labels.viewRepo}
+                      className="text-muted-foreground hover-brand-tint hover:text-brand focus-ring relative z-10 -my-1 grid size-8 place-items-center rounded-full transition-colors outline-none"
                     >
                       <Github className="size-4" aria-hidden="true" />
                     </a>
@@ -112,7 +112,7 @@ export function ProjectsGrid({
                 </span>
               </div>
             </div>
-          </motion.article>
+          </Reveal>
         ))}
       </div>
 
@@ -121,10 +121,10 @@ export function ProjectsGrid({
           href={profileUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="border-border hover:border-brand hover:text-brand focus-visible:ring-ring inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-medium transition-colors outline-none focus-visible:ring-2"
+          className="border-border hover:border-brand hover:text-brand focus-ring inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-medium transition-colors outline-none"
         >
           <Github className="size-4" aria-hidden="true" />
-          {t('viewAll')}
+          {labels.viewAll}
           <ArrowUpRight className="size-4" aria-hidden="true" />
         </a>
       </div>

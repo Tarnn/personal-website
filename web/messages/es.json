@@ -60,7 +60,9 @@
   "skills": {
     "eyebrow": "Herramientas",
     "title": "Mi caja de <em>herramientas</em>",
-    "subtitle": "Diez años lanzando software en todo el stack, desde servicios backend hasta la interfaz y la nube que lo sostiene. Estas son las que uso a diario."
+    "subtitle": "Diez años lanzando software en todo el stack, desde servicios backend hasta la interfaz y la nube que lo sostiene. Estas son las que uso a diario.",
+    "pause": "Pausar movimiento",
+    "play": "Reanudar movimiento"
   },
   "experience": {
     "eyebrow": "Experiencia",
@@ -89,7 +91,9 @@
         "value": "Fintech",
         "label": "es donde he pasado la mayor parte de mi carrera: banca móvil en RBC (como contratista y luego a tiempo completo), software para cajeros en NCR, y TurboTax y QuickBooks en Intuit"
       }
-    ]
+    ],
+    "viewScreenshot": "Ampliar captura",
+    "closeLightbox": "Cerrar vista previa"
   },
   "studio": {
     "eyebrow": "El estudio",
@@ -145,7 +149,8 @@
   "testimonials": {
     "eyebrow": "Palabras amables",
     "title": "Lo que dicen mis <em>compañeros</em>",
-    "subtitle": "Algunas notas de personas con las que he trabajado a lo largo de los años."
+    "subtitle": "Algunas notas de personas con las que he trabajado a lo largo de los años.",
+    "linkedinLabel": "{name} en LinkedIn"
   },
   "contact": {
     "eyebrow": "Saluda",
@@ -163,13 +168,24 @@
       "send": "Enviar mensaje",
       "sending": "Enviando…",
       "successTitle": "¡Mensaje enviado!",
-      "success": "Gracias por escribir. Te responderé pronto."
-    }
+      "success": "Gracias por escribir. Te responderé pronto.",
+      "sendAnother": "Enviar otro mensaje",
+      "errors": {
+        "required": "Por favor, completa todos los campos.",
+        "invalidEmail": "Por favor, introduce una dirección de correo válida.",
+        "tooLong": "Tu mensaje es demasiado largo. Por favor, acórtalo e inténtalo de nuevo.",
+        "rateLimited": "Has enviado demasiados mensajes hace poco. Espera unos minutos e inténtalo de nuevo.",
+        "unconfigured": "El correo aún no está configurado. Por favor, escríbeme directamente por correo electrónico.",
+        "failed": "Algo salió mal al enviar tu mensaje. Por favor, inténtalo de nuevo."
+      }
+    },
+    "copyEmail": "Copiar correo",
+    "emailCopied": "Correo copiado"
   },
   "footer": {
     "tagline": "Ingeniero full stack. Me gusta el software fiable y la hierba alta.",
     "rights": "Todos los derechos reservados.",
-    "builtWith": "Hecho con Next.js, Tailwind y Three.js",
+    "builtWith": "Hecho con Next.js, Tailwind y WebGL2",
     "navLabel": "Pie de página"
   },
   "language": {

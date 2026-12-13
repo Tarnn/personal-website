@@ -60,7 +60,9 @@
   "skills": {
     "eyebrow": "Boîte à outils",
     "title": "Mes outils du <em>quotidien</em>",
-    "subtitle": "Dix ans à livrer du logiciel sur toute la pile, des services backend à l'interface et au cloud en dessous. Voici ceux que j'utilise le plus."
+    "subtitle": "Dix ans à livrer du logiciel sur toute la pile, des services backend à l'interface et au cloud en dessous. Voici ceux que j'utilise le plus.",
+    "pause": "Mettre en pause",
+    "play": "Reprendre le défilement"
   },
   "experience": {
     "eyebrow": "Expérience",
@@ -89,7 +91,9 @@
         "value": "Fintech",
         "label": "c'est là que j'ai passé l'essentiel de ma carrière : la banque mobile chez RBC (contractuel, puis à temps plein), les logiciels de guichet chez NCR, et TurboTax et QuickBooks chez Intuit"
       }
-    ]
+    ],
+    "viewScreenshot": "Agrandir la capture",
+    "closeLightbox": "Fermer l’aperçu"
   },
   "studio": {
     "eyebrow": "Le studio",
@@ -145,7 +149,8 @@
   "testimonials": {
     "eyebrow": "Quelques mots",
     "title": "Ce qu'en disent mes <em>collègues</em>",
-    "subtitle": "Quelques mots de personnes avec qui j'ai travaillé au fil des ans."
+    "subtitle": "Quelques mots de personnes avec qui j'ai travaillé au fil des ans.",
+    "linkedinLabel": "{name} sur LinkedIn"
   },
   "contact": {
     "eyebrow": "Dites bonjour",
@@ -163,13 +168,24 @@
       "send": "Envoyer le message",
       "sending": "Envoi…",
       "successTitle": "Message envoyé !",
-      "success": "Merci pour votre message. Je vous réponds bientôt."
-    }
+      "success": "Merci pour votre message. Je vous réponds bientôt.",
+      "sendAnother": "Envoyer un autre message",
+      "errors": {
+        "required": "Veuillez remplir tous les champs.",
+        "invalidEmail": "Veuillez saisir une adresse e-mail valide.",
+        "tooLong": "Votre message est trop long. Veuillez le raccourcir et réessayer.",
+        "rateLimited": "Trop de messages envoyés récemment. Veuillez patienter quelques minutes avant de réessayer.",
+        "unconfigured": "L’envoi d’e-mails n’est pas encore configuré. Veuillez me contacter directement par e-mail.",
+        "failed": "Une erreur est survenue lors de l’envoi de votre message. Veuillez réessayer."
+      }
+    },
+    "copyEmail": "Copier l’e-mail",
+    "emailCopied": "E-mail copié"
   },
   "footer": {
     "tagline": "Ingénieur full stack. Amateur de logiciels fiables et d'herbes hautes.",
     "rights": "Tous droits réservés.",
-    "builtWith": "Réalisé avec Next.js, Tailwind et Three.js",
+    "builtWith": "Réalisé avec Next.js, Tailwind et WebGL2",
     "navLabel": "Pied de page"
   },
   "language": {

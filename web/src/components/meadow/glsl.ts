@@ -3,6 +3,23 @@ import { HILL_HEIGHT, HILL_R2 } from './terrain';
 
 const f = (n: number) => (Number.isInteger(n) ? `${n}.0` : `${n}`);
 
+export const GLSL_HEADER = `#version 300 es
+precision highp float;
+precision highp int;
+`;
+
+/** Exact IEC 61966-2-1 linear -> sRGB transfer matching Three.js output. */
+export const COLORSPACE_GLSL = /* glsl */ `
+vec3 linearToSRGB(vec3 c){
+  c = max(c, vec3(0.0));
+  return mix(
+    c * 12.92,
+    pow(c, vec3(1.0 / 2.4)) * 1.055 - 0.055,
+    step(vec3(0.0031308), c)
+  );
+}
+`;
+
 /** 2D simplex noise (Ashima Arts / Ian McEwan, MIT). */
 export const NOISE_GLSL = /* glsl */ `
 vec3 mod289(vec3 x){ return x - floor(x * (1.0 / 289.0)) * 289.0; }
@@ -60,13 +77,14 @@ float terrainHeight(vec2 p){
 }
 `;
 
-/** Wind field + pointer-trail push shared by grass and flowers. */
+/** Wind field + short-circuited pointer-trail push shared by grass and flowers. */
 export const FIELD_GLSL = /* glsl */ `
 #define TRAIL_SIZE ${TRAIL_SIZE}
 #define PUSH_RADIUS 1.25
 
 uniform float uTime;
 uniform float uWind;
+uniform int uTrailActiveCount;
 uniform vec4 uTrail[TRAIL_SIZE];
 
 vec2 windAt(vec2 p, float t){
@@ -78,10 +96,11 @@ vec2 windAt(vec2 p, float t){
 }
 
 vec2 pushAt(vec2 p){
+  if (uTrailActiveCount <= 0) return vec2(0.0);
   vec2 acc = vec2(0.0);
   for (int i = 0; i < TRAIL_SIZE; i++) {
+    if (i >= uTrailActiveCount) break;
     vec4 tr = uTrail[i];
-    if (tr.w < 0.001) continue;
     vec2 d = p - tr.xz;
     float dist = length(d);
     float fall = 1.0 - smoothstep(0.0, PUSH_RADIUS * (1.0 + tr.y), dist);
@@ -101,14 +120,15 @@ vec3 bendOffset(vec2 bend, float height, float t){
 }
 `;
 
-/** Distance fog toward the horizon color. Requires uFogNear/uFogFar/uFog. */
+/** Distance fog toward the horizon color. */
 export const FOG_GLSL = /* glsl */ `
+uniform vec3 uCameraPos;
 uniform vec3 uFog;
 uniform float uFogNear;
 uniform float uFogFar;
 
 vec3 applyFog(vec3 col, vec3 worldPos){
-  float d = distance(worldPos, cameraPosition);
+  float d = distance(worldPos, uCameraPos);
   float k = pow(smoothstep(uFogNear, uFogFar, d), 0.8);
   return mix(col, uFog, k);
 }

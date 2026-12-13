@@ -1,56 +1,94 @@
 import * as React from 'react';
-import { Slot } from '@radix-ui/react-slot';
-import { cva, type VariantProps } from 'class-variance-authority';
+
 import { cn } from '@/lib/utils';
 
-const buttonVariants = cva(
-  "inline-flex items-center cursor-pointer justify-center gap-1.5 whitespace-nowrap rounded-md transition-[color,box-shadow,transform] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive active:scale-95",
-  {
-    variants: {
-      variant: {
-        default:
-          'bg-primary text-primary-foreground shadow-xs hover:bg-primary/95',
-        destructive:
-          'bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40',
-        outline:
-          'border border-input bg-background shadow-xs hover:bg-accent hover:text-accent-foreground',
-        secondary:
-          'bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80',
-        ghost: 'hover:bg-accent hover:text-accent-foreground',
-        link: 'text-primary underline-offset-4 hover:underline',
-      },
-      size: {
-        default: 'h-9 px-4 py-2 has-[>svg]:px-3',
-        sm: 'h-8 rounded-md gap-1.5 px-3 has-[>svg]:px-2.5',
-        lg: 'h-14 rounded-md px-6',
-        icon: 'size-9',
-      },
-    },
-    defaultVariants: {
-      variant: 'default',
-      size: 'default',
-    },
-  },
-);
+type ButtonVariant = 'default' | 'outline';
+type ButtonSize = 'default' | 'lg';
+
+export interface ButtonVariantOptions {
+  variant?: ButtonVariant | null;
+  size?: ButtonSize | null;
+  className?: string;
+}
+
+const BASE_CLASSES =
+  'inline-flex items-center cursor-pointer justify-center gap-1.5 whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 outline-none focus-ring active:scale-95';
+
+const VARIANT_CLASSES: Record<ButtonVariant, string> = {
+  default: 'bg-brand text-brand-foreground hover:opacity-90',
+  outline: 'border hover:bg-accent hover:text-accent-foreground',
+};
+
+const SIZE_CLASSES: Record<ButtonSize, string> = {
+  default: 'h-9 py-2 px-4',
+  lg: 'h-14 px-6',
+};
+
+function buttonVariants({
+  variant = 'default',
+  size = 'default',
+  className,
+}: ButtonVariantOptions = {}) {
+  const v = variant ?? 'default';
+  const s = size ?? 'default';
+  const baseTokens = (className ?? '')
+    .split(/\s+/)
+    .filter((t) => t.length > 0 && !t.includes(':'));
+
+  const hasRounded = baseTokens.some(
+    (t) => t === 'rounded' || t.startsWith('rounded-'),
+  );
+  const hasBg = baseTokens.some((t) => t.startsWith('bg-'));
+  const hasBorderColor = baseTokens.some((t) => t.startsWith('border-'));
+
+  return cn(
+    BASE_CLASSES,
+    !hasRounded && 'rounded-md',
+    VARIANT_CLASSES[v],
+    v === 'outline' && !hasBg && 'bg-background',
+    v === 'outline' && !hasBorderColor && 'border-input',
+    SIZE_CLASSES[s],
+    className,
+  );
+}
 
 function Button({
   className,
   variant,
   size,
   asChild = false,
+  children,
   ...props
 }: React.ComponentProps<'button'> &
-  VariantProps<typeof buttonVariants> & {
+  ButtonVariantOptions & {
     asChild?: boolean;
   }) {
-  const Comp = asChild ? Slot : 'button';
+  if (asChild && React.isValidElement<Record<string, unknown>>(children)) {
+    const childClass =
+      typeof children.props.className === 'string'
+        ? children.props.className
+        : undefined;
+    const classes = buttonVariants({
+      variant,
+      size,
+      className: cn(className, childClass),
+    });
+    return React.cloneElement(children, {
+      ...props,
+      ...children.props,
+      'data-slot': 'button',
+      className: classes,
+    });
+  }
 
   return (
-    <Comp
+    <button
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={buttonVariants({ variant, size, className })}
       {...props}
-    />
+    >
+      {children}
+    </button>
   );
 }
 

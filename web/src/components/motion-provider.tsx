@@ -1,14 +1,10 @@
-'use client';
-
 import { type ReactNode } from 'react';
 
-import { MotionConfig } from 'motion/react';
-
 /**
- * Honors prefers-reduced-motion for every motion component: transform and
- * layout animations are skipped while opacity fades still play. Doing it
- * here (not by branching per component) keeps SSR and hydration in sync.
+ * Zero-JS Server-compatible passthrough. Spatial motion and reduced-motion
+ * handling live natively in CSS (@media (prefers-reduced-motion)) and
+ * individual interactive primitives.
  */
 export function MotionProvider({ children }: { children: ReactNode }) {
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  return <>{children}</>;
 }

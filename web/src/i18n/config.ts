@@ -12,4 +12,12 @@ export const localeNames: Record<Locale, string> = {
   pa: 'ਪੰਜਾਬੀ',
 };
 
+export const ogLocales: Record<Locale, string> = {
+  en: 'en_US',
+  es: 'es_ES',
+  fr: 'fr_FR',
+  hi: 'hi_IN',
+  pa: 'pa_IN',
+};
+
 export const LOCALE_COOKIE = 'NEXT_LOCALE';

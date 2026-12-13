@@ -1,8 +1,6 @@
 'use client';
 
-import Link from 'next/link';
-
-import { motion, useMotionValue, useSpring } from 'motion/react';
+import { useRef } from 'react';
 
 import { Monogram } from './monogram';
 
@@ -16,47 +14,56 @@ export function Wordmark({
   className?: string;
   tone?: 'auto' | 'light';
 }) {
-  // Magnetic: the mark gently follows the cursor while hovered.
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 250, damping: 18 });
-  const sy = useSpring(y, { stiffness: 250, damping: 18 });
+  const markRef = useRef<HTMLSpanElement>(null);
 
-  function onMove(e: React.MouseEvent<HTMLElement>) {
+  function onPointerMove(e: React.PointerEvent<HTMLAnchorElement>) {
+    if (e.pointerType !== 'mouse') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const mark = markRef.current;
+    if (!mark) return;
     const r = e.currentTarget.getBoundingClientRect();
-    x.set((e.clientX - (r.left + r.width / 2)) * 0.12);
-    y.set((e.clientY - (r.top + r.height / 2)) * 0.2);
+    mark.style.setProperty(
+      '--mx',
+      `${((e.clientX - (r.left + r.width / 2)) * 0.12).toFixed(2)}px`,
+    );
+    mark.style.setProperty(
+      '--my',
+      `${((e.clientY - (r.top + r.height / 2)) * 0.2).toFixed(2)}px`,
+    );
   }
+
   function reset() {
-    x.set(0);
-    y.set(0);
+    const mark = markRef.current;
+    if (!mark) return;
+    mark.style.setProperty('--mx', '0px');
+    mark.style.setProperty('--my', '0px');
   }
 
   return (
-    <Link
-      href="#top"
+    <a
+      href="/#top"
       aria-label="Taranjit Kang, home"
-      onMouseMove={onMove}
-      onMouseLeave={reset}
+      onPointerMove={onPointerMove}
+      onPointerLeave={reset}
       className={cn(
-        'group relative inline-flex items-center gap-3',
+        'group focus-ring relative inline-flex items-center gap-3 rounded-md outline-none',
         tone === 'light' ? 'text-white' : 'text-foreground',
         className,
       )}
     >
-      <motion.span style={{ x: sx, y: sy }} className="block">
+      <span ref={markRef} className="wordmark-mark block">
         <Monogram className="group-hover:text-brand h-[26px] w-auto transition-colors duration-300" />
-      </motion.span>
+      </span>
       <span
-        aria-hidden
+        aria-hidden="true"
         className={cn(
-          'h-5 w-px',
-          tone === 'light' ? 'bg-white/25' : 'bg-foreground/20',
+          'h-5 w-px opacity-25',
+          tone === 'light' ? 'bg-white' : 'bg-foreground',
         )}
       />
-      <span className="font-display text-[1.3rem] leading-none tracking-[-0.01em] whitespace-nowrap">
+      <span className="font-display text-[1.3rem] leading-none font-light tracking-[-0.01em] whitespace-nowrap">
         Taranjit <em>Kang</em>
       </span>
-    </Link>
+    </a>
   );
 }

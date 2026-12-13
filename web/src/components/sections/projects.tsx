@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
-import { em, SectionHeading } from '../section-heading';
 import { ProjectsGrid, type ProjectCard } from './projects-grid';
+import { em, SectionHeading } from '../section-heading';
 
 import { FEATURED_PROJECTS, SOCIALS } from '@/content/portfolio';
 
@@ -19,7 +19,7 @@ export default async function Projects() {
   }));
 
   return (
-    <section id="projects" className="section-padding scroll-mt-24">
+    <section id="projects" className="section-padding section-cv scroll-mt-24">
       <div className="container">
         <SectionHeading
           index="05"
@@ -27,7 +27,16 @@ export default async function Projects() {
           title={t.rich('title', { em })}
           subtitle={t('subtitle')}
         />
-        <ProjectsGrid projects={cards} profileUrl={SOCIALS.github} />
+        <ProjectsGrid
+          projects={cards}
+          profileUrl={SOCIALS.github}
+          labels={{
+            openSource: t('openSource'),
+            liveDemo: t('liveDemo'),
+            viewRepo: t('viewRepo'),
+            viewAll: t('viewAll'),
+          }}
+        />
       </div>
     </section>
   );

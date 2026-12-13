@@ -1,22 +1,24 @@
-'use client';
+import type { SVGProps } from 'react';
 
 import { Github, Linkedin } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 
 import { Wordmark } from '../ui/wordmark';
 
 import { NAV_LINKS, PROFILE, SOCIALS } from '@/content/portfolio';
 
-function XIcon({ className }: { className?: string }) {
+const toRootHref = (href: string) => (href.startsWith('#') ? `/${href}` : href);
+
+function XIcon(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
     </svg>
   );
 }
 
-export default function Footer() {
-  const t = useTranslations();
+export default async function Footer() {
+  const t = await getTranslations();
   const year = new Date().getFullYear();
 
   const socials = [
@@ -26,7 +28,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-footer-background text-background dark:text-foreground border-t border-white/5">
+    <footer className="bg-footer-background text-background dark:text-foreground border-faint border-t">
       <div className="container py-14 md:py-16">
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div className="max-w-sm">
@@ -36,7 +38,7 @@ export default function Footer() {
             </p>
             <a
               href={`mailto:${PROFILE.email}`}
-              className="hover:text-brand focus-visible:ring-ring mt-4 inline-block rounded-sm text-sm opacity-90 transition-colors outline-none focus-visible:ring-2"
+              className="hover:text-brand focus-ring mt-4 inline-block rounded-sm text-sm opacity-90 transition-colors outline-none"
             >
               {PROFILE.email}
             </a>
@@ -50,8 +52,8 @@ export default function Footer() {
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.id}
-                  href={link.href}
-                  className="hover:text-brand focus-visible:ring-ring rounded-sm text-sm opacity-80 transition-colors outline-none focus-visible:ring-2"
+                  href={toRootHref(link.href)}
+                  className="hover:text-brand focus-ring rounded-sm text-sm opacity-80 transition-colors outline-none"
                 >
                   {t(`nav.${link.id}`)}
                 </a>
@@ -65,7 +67,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="hover:border-brand hover:text-brand focus-visible:ring-ring grid size-10 place-items-center rounded-full border border-white/15 transition-colors outline-none focus-visible:ring-2"
+                  className="border-faint hover:border-brand hover:text-brand focus-ring grid size-10 place-items-center rounded-full border transition-colors outline-none"
                 >
                   <Icon className="size-[18px]" aria-hidden="true" />
                 </a>
@@ -74,7 +76,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs opacity-65 md:flex-row md:pe-16">
+        <div className="border-faint mt-12 flex flex-col items-center justify-between gap-3 border-t pt-6 text-xs opacity-65 md:flex-row md:pe-16">
           <p>
             © {year} {PROFILE.name}. {t('footer.rights')}
           </p>

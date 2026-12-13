@@ -1,5 +1,6 @@
-import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
+
+import { chromium } from 'playwright';
 
 const BASE = process.env.BASE_URL || 'http://localhost:3001';
 const OUT = process.env.OUT || 'screenshots';
@@ -15,10 +16,11 @@ const themes = process.env.TOD
   ? [process.env.TOD]
   : ['morning', 'golden', 'night'];
 
-// WebGL needs a GPU or SwiftShader in headless Chromium. CHROMIUM_PATH lets
-// this run against a preinstalled browser (e.g. in CI containers).
+// WebGL needs a GPU or SwiftShader in headless Chromium. CHROME_EXECUTABLE /
+// CHROMIUM_PATH lets this run against a preinstalled browser in CI containers.
 const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || undefined,
+  executablePath:
+    process.env.CHROME_EXECUTABLE || process.env.CHROMIUM_PATH || undefined,
   args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
 });
 let totalErrors = 0;
@@ -29,8 +31,8 @@ for (const theme of themes) {
       viewport: { width: vp.width, height: vp.height },
       deviceScaleFactor: 2,
       colorScheme: theme === 'morning' ? 'light' : 'dark',
-      // The meadow saturates a software-rendered CPU; reduced motion switches
-      // it to render-on-demand so scripted scrolling stays responsive.
+      // Reduced motion switches the meadow to render-on-demand so scripted
+      // scrolling stays responsive under software WebGL.
       reducedMotion: 'reduce',
     });
     const page = await ctx.newPage();
@@ -47,9 +49,9 @@ for (const theme of themes) {
     }, theme);
 
     await page.goto(BASE, { waitUntil: 'networkidle' });
-    await page.waitForTimeout(1200);
+    await page.waitForTimeout(1000);
 
-    // Scroll through the whole page to trigger all whileInView reveals
+    // Scroll through the whole page to trigger all lazy images & reveals
     await page.evaluate(async () => {
       const step = Math.round(window.innerHeight * 0.6);
       for (let y = 0; y <= document.body.scrollHeight; y += step) {
@@ -58,7 +60,7 @@ for (const theme of themes) {
       }
       window.scrollTo(0, 0);
     });
-    await page.waitForTimeout(800); // let animations settle
+    await page.waitForTimeout(600);
 
     const tag = `${theme}-${vp.name}`;
     await page.screenshot({
@@ -66,12 +68,21 @@ for (const theme of themes) {
       fullPage: true,
     });
 
-    // Per-section above-the-fold-ish shots
-    for (const id of ['about', 'skills', 'experience', 'testimonials', 'contact']) {
+    // Per-section captures covering hero + all 7 chapters
+    for (const id of [
+      'top',
+      'about',
+      'skills',
+      'experience',
+      'studio',
+      'projects',
+      'testimonials',
+      'contact',
+    ]) {
       const el = await page.$(`#${id}`);
       if (el) {
         await el.scrollIntoViewIfNeeded();
-        await page.waitForTimeout(500);
+        await page.waitForTimeout(400);
         await el.screenshot({ path: `${OUT}/${tag}-${id}.png` }).catch(() => {});
       }
     }

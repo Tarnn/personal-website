@@ -1,27 +1,15 @@
 'use client';
 
-import { type ReactNode } from 'react';
+import { type CSSProperties, type ReactNode, useEffect, useRef } from 'react';
 
-import { motion, type Variants } from 'motion/react';
-
-const variants: Variants = {
-  hidden: { opacity: 0, y: 28 },
-  visible: (i: number = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      delay: i * 0.08,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  }),
-};
+import { observeReveal } from '@/lib/reveal-observer';
+import { cn } from '@/lib/utils';
 
 type RevealProps = {
   children: ReactNode;
   className?: string;
   delay?: number;
-  as?: 'div' | 'li' | 'span';
+  as?: 'div' | 'li' | 'span' | 'article' | 'figure';
 };
 
 export function Reveal({
@@ -30,17 +18,27 @@ export function Reveal({
   delay = 0,
   as = 'div',
 }: RevealProps) {
-  const MotionTag = motion[as];
+  const elRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const el = elRef.current;
+    if (!el) return;
+    return observeReveal(el);
+  }, []);
+
+  const setRef = (node: HTMLElement | null) => {
+    elRef.current = node;
+  };
+
+  const Tag = as;
+
   return (
-    <MotionTag
-      className={className}
-      variants={variants}
-      custom={delay}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.25 }}
+    <Tag
+      ref={setRef}
+      className={cn('reveal', className)}
+      style={delay ? ({ '--reveal-delay': delay } as CSSProperties) : undefined}
     >
       {children}
-    </MotionTag>
+    </Tag>
   );
 }
