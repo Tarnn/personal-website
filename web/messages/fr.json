@@ -98,12 +98,12 @@
   "studio": {
     "eyebrow": "Le studio",
     "title": "Ce que je crée <em>après le travail</em>",
-    "subtitle": "Nexus Development est un petit studio d'apps indépendant en Californie. Trois apps sont en cours, chacune pensée pour un vrai moment du quotidien.",
+    "subtitle": "Nexus Development est un petit studio d'apps indépendant en Californie. Trois apps, chacune pensée pour un vrai moment du quotidien.",
     "studioLine": "Studio logiciel indépendant · Californie",
     "visit": "Visiter le studio",
     "apps": {
       "baybee": {
-        "status": "Sur TestFlight",
+        "status": "En ligne sur le web",
         "tagline": "Les petits moments, joliment imaginés.",
         "description": "Un studio de portraits par IA pour les photos de bébé. Choisissez une scène et transformez une photo du quotidien en souvenir.",
         "features": [
@@ -111,10 +111,10 @@
           "Flux créatif",
           "Galerie personnelle"
         ],
-        "platforms": "Aperçu web · iOS sur TestFlight · Android prévu"
+        "platforms": "En ligne sur le web · iOS et Android bientôt"
       },
       "lullow": {
-        "status": "Sur TestFlight",
+        "status": "Sur Android et le web",
         "tagline": "Petits rythmes. Jours plus calmes.",
         "description": "Aide les jeunes parents à suivre le sommeil, les repas et tout le reste, et à le partager avec ceux qui donnent un coup de main.",
         "features": [
@@ -122,7 +122,7 @@
           "Fil de la journée",
           "Soins partagés"
         ],
-        "platforms": "iOS sur TestFlight · Android en développement"
+        "platforms": "Android et web en ligne · iOS bientôt"
       },
       "pyaar": {
         "status": "En développement",

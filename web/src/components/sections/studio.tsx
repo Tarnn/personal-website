@@ -23,6 +23,8 @@ function AppCard({
     platforms: string;
   };
 }) {
+  const isActive = app.stage === 'live' || app.stage === 'beta';
+
   return (
     <Reveal
       as="article"
@@ -41,12 +43,12 @@ function AppCard({
 
         <span className="badge-dark absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] uppercase">
           <span className="relative flex size-1.5" aria-hidden="true">
-            {app.stage === 'beta' && (
+            {isActive && (
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
             )}
             <span
               className={
-                app.stage === 'beta'
+                isActive
                   ? 'relative inline-flex size-1.5 rounded-full bg-emerald-400'
                   : 'relative inline-flex size-1.5 rounded-full bg-amber-300'
               }
