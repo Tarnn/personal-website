@@ -277,7 +277,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     name: 'Nexus Development',
     description:
-      'A small California app studio working on Baybee Studio, Lullow and Pyaar.',
+      'A small California app studio behind Baybee Studio, Lullow and Pyaar.',
     url: 'https://www.nexusdevstudio.biz/',
     image: '/projects/nexus-development.webp',
     tags: ['Studio', 'AI', 'iOS', 'Android'],
@@ -342,7 +342,7 @@ export type StudioApp = {
   icon: string;
   image: string;
   url: string;
-  stage: 'beta' | 'building';
+  stage: 'live' | 'beta' | 'building';
 };
 
 export const STUDIO_APPS: StudioApp[] = [
@@ -351,16 +351,16 @@ export const STUDIO_APPS: StudioApp[] = [
     name: 'Baybee Studio',
     icon: '/nexus/baybee-icon.svg',
     image: '/nexus/baybee.webp',
-    url: 'https://www.nexusdevstudio.biz/#baybee',
-    stage: 'beta',
+    url: 'https://baybeestudio.com/',
+    stage: 'live',
   },
   {
     id: 'lullow',
     name: 'Lullow',
     icon: '/nexus/lullow-icon.svg',
     image: '/nexus/lullow.webp',
-    url: 'https://www.nexusdevstudio.biz/#lullow',
-    stage: 'beta',
+    url: 'https://lullow.nexusdevstudio.biz/',
+    stage: 'live',
   },
   {
     id: 'pyaar',
