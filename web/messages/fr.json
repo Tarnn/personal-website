@@ -103,7 +103,7 @@
     "visit": "Visiter le studio",
     "apps": {
       "baybee": {
-        "status": "En ligne sur le web",
+        "status": "Sur Android et le web",
         "tagline": "Les petits moments, joliment imaginés.",
         "description": "Un studio de portraits par IA pour les photos de bébé. Choisissez une scène et transformez une photo du quotidien en souvenir.",
         "features": [
@@ -111,7 +111,7 @@
           "Flux créatif",
           "Galerie personnelle"
         ],
-        "platforms": "En ligne sur le web · iOS et Android bientôt"
+        "platforms": "Android et web en ligne · iOS bientôt"
       },
       "lullow": {
         "status": "Sur Android et le web",
