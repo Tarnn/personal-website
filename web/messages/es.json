@@ -103,7 +103,7 @@
     "visit": "Visitar el estudio",
     "apps": {
       "baybee": {
-        "status": "En vivo en la web",
+        "status": "En Android y web",
         "tagline": "Pequeños momentos, bellamente imaginados.",
         "description": "Un estudio de retratos con IA para fotos de bebés. Elige una escena y convierte una foto cotidiana en un recuerdo.",
         "features": [
@@ -111,7 +111,7 @@
           "Flujo creativo",
           "Galería personal"
         ],
-        "platforms": "Web disponible · iOS y Android pronto"
+        "platforms": "Android y web disponibles · iOS pronto"
       },
       "lullow": {
         "status": "En Android y web",

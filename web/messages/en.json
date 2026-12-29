@@ -103,7 +103,7 @@
     "visit": "Visit the studio",
     "apps": {
       "baybee": {
-        "status": "Live on web",
+        "status": "Live on Android & web",
         "tagline": "Little moments, beautifully imagined.",
         "description": "An AI portrait studio for baby photos. Pick a scene and turn an everyday snapshot into a keepsake.",
         "features": [
@@ -111,7 +111,7 @@
           "Creative flow",
           "Personal gallery"
         ],
-        "platforms": "Live on web · iOS & Android coming soon"
+        "platforms": "Android & web live · iOS coming soon"
       },
       "lullow": {
         "status": "Live on Android & web",
